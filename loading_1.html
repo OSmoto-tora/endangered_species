@@ -1,0 +1,247 @@
+<!DOCTYPE html> <!-- 声明文档类型为HTML5 -->
+<html lang="en"> <!-- HTML根元素，语言设置为英语 -->
+<head> <!-- 头部区域，包含文档元数据 -->
+  <meta charset="UTF-8"> <!-- 字符编码设置为UTF-8 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 视口设置，确保移动端正确显示 -->
+  <title>中国濒危动物</title> <!-- 网页标题 -->
+
+  <!-- fontawesome --> <!-- 引入Font Awesome图标库 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style> 
+     @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap'); /* 引入Inter字体 */
+    html,
+    body { /* 重置html和body元素的默认样式 */
+      padding: 0; /* 内边距为0 */
+      margin: 0; /* 外边距为0 */
+      border: none; /* 边框为无 */
+      outline: none; /* 轮廓为无 */
+      font-family: "Inter", sans-serif; /* 设置字体为Inter */
+    }
+    body { /* 页面主体样式 */
+      background-image: url("./image/bac_4.png"); /* 背景图片 */
+      background-size: cover; /* 背景图片覆盖整个区域 */
+      background-position: top; /* 背景图片顶部对齐 */
+      background-repeat: no-repeat; /* 背景图片不重复 */
+      overflow: hidden; /* 隐藏溢出内容，禁止滚动 */
+    }
+
+    body::after { /* 页面主体的伪元素，用于添加渐变遮罩 */
+      content: ''; /* 伪元素内容为空 */
+      position: absolute; /* 绝对定位 */
+      top: 0; /* 顶部对齐 */
+      bottom: 0; /* 底部对齐 */
+      right: 0; /* 右侧对齐 */
+      left: 0; /* 左侧对齐 */
+      background: linear-gradient(transparent 50%, rgb(0, 0, 0)); /* 线性渐变，从上到下从透明变为黑色 */
+    }
+
+    /* Background-images */ /* 背景图片样式 */
+    .content img { /* 内容区域内的图片样式 */
+      position: absolute; /* 绝对定位 */
+      bottom: -12%; /* 底部距离为-12% */
+    }
+
+    .title { /* 标题容器样式 */
+      position: absolute; /* 绝对定位 */
+      top: 40%; /* 顶部距离为40% */
+      right: 50%; /* 右侧距离为50% */
+      transform: translate(50%, -50%); /* 水平居中，垂直居中 */
+      
+    }
+
+    .title h3 { /* 标题容器内的h3标签样式 */
+      font-size: 1.5rem; /* 字体大小1.5rem */
+      font-weight: 400; /* 字体粗细400 */
+      letter-spacing: 15px; /* 字间距15px */
+      color: white; /* 字体颜色白色 */
+      text-align: center; /* 文本居中对齐 */
+    }
+
+    .title h1 { /* 标题容器内的h1标签样式 */
+      font-size: 15rem; /* 字体大小15rem */
+      font-weight: 800; /* 字体粗细800 */
+      letter-spacing: 50px; /* 字间距50px */
+      text-transform: uppercase; /* 文本转换为 uppercase */
+      color: white; /* 字体颜色白色 */
+      text-align: center; /* 文本居中对齐 */
+      margin: -10px 0; /* 上下外边距-10px，左右0 */
+    }
+
+    p { /* 段落样式 */
+      font-size: 14px; /* 字体大小14px */
+      font-weight: 300; /* 字体粗细300 */
+      letter-spacing: 1px; /* 字间距1px */
+      line-height: 1.8; /* 行高1.8 */
+      color: rgba(255, 255, 255, 0.7); /* 字体颜色白色带70%透明度 */
+      width: 70%; /* 宽度70% */
+      text-align: center; /* 文本居中对齐 */
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2); /* 文本阴影 */
+    }
+
+    .info-wrap { /* 信息容器样式 */
+      width: 100%; /* 宽度100% */
+      display: flex; /* 使用flex布局 */
+      justify-content: center; /* 水平居中对齐 */
+      position: absolute; /* 绝对定位 */
+      bottom: 18%; /* 底部距离18% */
+      z-index: 1; /* 堆叠顺序1 */
+    }
+
+    .cta { /* 行动召唤容器样式 */
+      position: absolute; /* 绝对定位 */
+      bottom: 8%; /* 底部距离8% */
+      display: flex; /* 使用flex布局 */
+      justify-content: center; /* 水平居中对齐 */
+      width: 100%; /* 宽度100% */
+      z-index: 1; /* 堆叠顺序1 */
+    }
+
+    .cta-link { /* 行动召唤链接样式 */
+      font-size: 18px; /* 字体大小18px */
+      font-weight: 400; /* 字体粗细400 */
+      letter-spacing: 3px; /* 字间距3px */
+      text-transform: uppercase; /* 文本转换为 uppercase */
+      color: rgba(255, 255, 255, 0.8); /* 字体颜色白色带80%透明度 */
+      background-color: transparent; /* 背景透明 */
+      border: 1px solid rgba(255, 255, 255, 0.8); /* 边框为1px白色带80%透明度 */
+      border-radius: 50px; /* 边框圆角50px */
+      height: 50px; /* 高度50px */
+      width: 300px; /* 宽度300px */
+      display: flex; /* 使用flex布局 */
+      align-items: center; /* 垂直居中对齐 */
+      justify-content: center; /* 水平居中对齐 */
+      gap: 8px; /* 子元素间距8px */
+      transition: all 0.2s; /* 所有属性过渡效果0.2秒 */
+      cursor: pointer; /* 鼠标指针为手型 */
+      text-decoration: none;/* 去除下划线 */
+    }
+
+    .cta-link:hover { /* 行动召唤链接 hover状态样式 */
+      background-color: rgba(255, 255, 255, 0.8); /* 背景色白色带80%透明度 */
+      color:rgb(53, 53, 53); /* 字体颜色深灰色 */
+    }
+
+    .slider { /* 滑块容器样式 */
+      position: absolute; /* 绝对定位 */
+      top: 50%; /* 顶部距离50% */
+      width: 100%; /* 宽度100% */
+      display: flex; /* 使用flex布局 */
+      justify-content: space-between; /* 两端对齐 */
+    }
+    .slider i { /* 滑块容器内的图标样式 */
+      padding: 0 5%; /* 左右内边距5% */
+      font-size: 36px; /* 字体大小36px */
+      color: rgba(255, 255, 255, 0.4); /* 颜色白色带40%透明度 */
+    }
+
+    /* 动画定义 */
+    @keyframes bottomIn { /* 从底部进入动画 */
+      from { /* 动画开始状态 */
+        transform: translateY(200px); /*  translateY 200px */
+      }
+      to { /* 动画结束状态 */
+        transform: translateY(0); /*  translateY 0 */
+      }
+    }
+
+    .back-1 { /* 背景1元素动画 */
+      animation: bottomIn 1s ease-out forwards; /* 应用bottomIn动画，1秒，ease-out缓动，保持结束状态 */
+    }
+    .back-2 { /* 背景2元素动画 */
+      animation: bottomIn 1.3s ease-out forwards; /* 应用bottomIn动画，1.3秒，ease-out缓动，保持结束状态 */
+    }
+    .back-3 { /* 背景3元素动画 */
+      animation: bottomIn 1.5s ease-out forwards; /* 应用bottomIn动画，1.5秒，ease-out缓动，保持结束状态 */
+    }
+    @keyframes bottomInText { /* 文本从底部进入动画 */
+      from { /* 动画开始状态 */
+        transform: translateY(500px); /*  translateY 500px */
+      }
+      to { /* 动画结束状态 */
+        transform: translateY(0); /*  translateY 0 */
+        opacity: 1; /* 不透明度1 */
+      }
+    }
+    h3 { /* h3标签动画 */
+      animation: bottomInText 1s ease-out forwards; /* 应用bottomInText动画，1秒，ease-out缓动，保持结束状态 */
+    }
+    h1 { /* h1标签动画 */
+      animation: bottomInText 1.2s ease-out forwards; /* 应用bottomInText动画，1.2秒，ease-out缓动，保持结束状态 */
+    }
+    p { /* 段落动画 */
+      animation: bottomInText 1.2s ease-out forwards; /* 应用bottomInText动画，1.2秒，ease-out缓动，保持结束状态 */
+      animation-delay: 0.2s; /* 动画延迟0.2秒 */
+      opacity: 0; /* 初始不透明度0 */
+    }
+    button { /* 按钮动画 */
+      animation: bottomInText 1.2s ease-out forwards; /* 应用bottomInText动画，1.2秒，ease-out缓动，保持结束状态 */
+      animation-delay: 0.3s; /* 动画延迟0.3秒 */
+      opacity: 0; /* 初始不透明度0 */
+    }
+
+    @keyframes backgroundImage { /* 背景图片动画 */
+      from { /* 动画开始状态 */
+        background-position: top; /* 背景位置顶部 */
+      }
+      to { /* 动画结束状态 */
+        background-position: 50% 14%; /* 背景位置50% 14% */
+      }
+    }
+    body { /* 页面主体动画 */
+      animation: backgroundImage 1.6s ease-out forwards; /* 应用backgroundImage动画，1.6秒，ease-out缓动，保持结束状态 */
+    }
+
+    @keyframes topIn { /* 从顶部进入动画 */
+      from { /* 动画开始状态 */
+        transform: translateY(-100%); /*  translateY -100% */
+        opacity: 0; /* 不透明度0 */
+      }
+      to { /* 动画结束状态 */
+        transform: translateY(0); /*  translateY 0 */
+        opacity: 1; /* 不透明度1 */
+      }
+    }
+
+    @keyframes zoomOut{ /* 缩放淡出动画 */
+      from { /* 动画开始状态 */
+        transform: scale(1.5); /* 缩放1.5倍 */
+        opacity: 0; /* 不透明度0 */
+      }
+      to { /* 动画结束状态 */
+        transform: scale(1); /* 缩放1倍 */
+        opacity: 1; /* 不透明度1 */
+      }
+    }
+
+    .slider { /* 滑块容器动画 */
+      animation: zoomOut 1.2s ease-out forwards; /* 应用zoomOut动画，1.2秒，ease-out缓动，保持结束状态 */
+    }
+  </style>
+</head>
+<body> <!-- 页面主体内容 -->
+  <div class="content"> <!-- 内容容器 -->
+    <!-- 背景图层次：仅保留必要的装饰层，避免过度叠加 -->
+    <img src="./image/bac_3.png" alt="background" class="back-3" loading="eager"> <!-- 背景图片3，应用back-3类，立即加载 -->
+    <img src="./image/bac_2.2.png" alt="background" class="back-2" loading="eager"> <!-- 背景图片2，应用back-2类，立即加载 -->
+    <img src="./image/bac_1.png" alt="background" class="back-1" loading="eager"> <!-- 背景图片1，应用back-1类，立即加载 -->
+    <div class="title"> <!-- 标题容器 -->
+      <h3>Endagered animals in china</h3> <!-- 副标题 -->
+      <h1>Animals</h1> <!-- 主标题 -->
+    </div>
+    <div class="info-wrap"> <!-- 信息容器 -->
+      <p>
+        在中国广袤的土地上，从青藏高原的雪域草原到西双版纳的热带雨林，从长江流域的湿地滩涂到秦岭深处的茂密竹林，孕育着无数独特的生灵。
+        它们是自然演化的奇迹，是生态系统的重要一环，更是中华文明中 “天人合一” 理念的鲜活载体。然而，随着栖息地碎片化、环境变化与人类活动的影响，
+        许多特有物种正一步步走向濒危 —— 大熊猫的竹林家园面临收缩，黔金丝猴的种群数量岌岌可危，朱鹮曾一度濒临灭绝，扬子鳄在淡水湿地中艰难求生。
+        这些生灵的命运，不仅关乎生物多样性的存续，更折射着人类与自然相处的智慧。守护濒危动物，就是守护地球的生态平衡，守护人类文明的生态根基。
+        让我们通过了解它们的分布、关注它们的生存现状，以行动传递守护的力量，让这些珍贵的生命在中华大地上永续繁衍。
+      </p> <!-- 描述文字 -->
+    </div>
+    <div class="cta"> <!-- 行动召唤容器 -->
+      <a href="index_2.html" class="cta-link"> <!-- 链接到index_2.html，应用cta-link类 -->
+      Explore More <i class="fa-solid fa-arrow-right"></i> <!-- 链接文字和箭头图标 -->
+      </a>
+    </div>
+  </div>
+</body>
+</html>

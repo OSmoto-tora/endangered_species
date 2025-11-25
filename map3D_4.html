@@ -1,0 +1,342 @@
+<!DOCTYPE html> <!-- 声明文档类型为HTML5 -->
+<html lang="en"> <!-- HTML根元素，语言设置为英文 -->
+<head> <!-- 头部区域，包含文档元数据 -->
+    <meta charset="UTF-8"> <!-- 设置字符编码为UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 响应式视图设置，宽度等于设备宽度，初始缩放比例1.0 -->
+    <title>中国濒危动物|栖息地可视化</title> <!-- 网页标题 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@7.3.0/ol.css"> <!-- 引入OpenLayers地图库的CSS文件 -->
+    <script src="https://cdn.jsdelivr.net/npm/ol@7.3.0/dist/ol.js"></script> <!-- 引入OpenLayers地图库的JS文件 -->
+    <link rel=" stylesheet" href="./style.css"> <!-- 引入自定义样式表 -->
+    <link rel=" stylesheet" href="./map3D_style.css"> <!-- 引入3D地图专用样式表 -->
+    <script src="./map3D_script.js"></script> <!-- 引入3D地图专用脚本 -->
+   
+    <!-- Tailwind CSS --> 
+    <script src="https://cdn.tailwindcss.com"></script> <!-- 引入Tailwind CSS的JS文件 -->
+    <!-- 引入Font Awesome图标库 -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet"> <!-- 引入Font Awesome的CSS文件 -->
+     <!-- 引入Chart.js图表库 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script> <!-- 引入Chart.js的JS文件 -->
+    <!-- 引入GSAP动画库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script> <!-- 引入GSAP核心库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script> <!-- 引入GSAP的滚动触发插件 -->
+    <!-- 引入Cesium 3D地图库 -->
+    <link rel="stylesheet" href="./Build/Cesium/Widgets/widgets.css"> <!-- 引入Cesium的CSS文件 -->
+    <script src="./Build/Cesium/Cesium.js"></script> <!-- 引入Cesium的JS文件 -->
+    <!-- FileSaver.js for export functionality --> 
+    <script src="./Build/js/FileSaver.min.js"></script> <!-- 引入FileSaver.js的JS文件 -->
+
+</head>
+<body> <!-- 网页主体内容区域 -->
+    <!-- 导航栏 --> <!-- 注释说明该区域为导航栏 -->
+    <div class="header"> <!-- 导航栏容器 -->
+        <div class="logo-container"> <!-- Logo容器 -->
+            <div class="logo"> <!-- Logo图片容器 -->
+                <img src="./image/4.png" alt="网站logo"> <!-- 网站Logo图片 -->
+            </div>
+            <div class="logo-title">中国濒危动物多维分析系统</div> <!-- 网站标题 -->
+        </div>
+        <ul class="nav"> <!-- 导航菜单 -->
+            <li><a href="index_2.html">首页</a></li> <!-- 首页导航链接 -->
+            <li><a href="map2D_3.html">物种分布</a></li> <!-- 2D地图导航链接 -->
+            <li><a href="map3D_4.html">栖息地可视化</a></li> <!-- 3D地图导航链接（当前页） -->
+        </ul>
+    </div>
+    <!-- 侧边栏 -->
+        <div class="sidebar" id="sidebar"> <!-- 侧边栏容器，设置ID用于JS操作 -->
+            <div class="sidebar-toggle" id="sidebarToggle"> <!-- 侧边栏切换按钮 -->
+                <i class="fa fa-chevron-left"></i> <!-- 左箭头图标 -->
+            </div>
+            
+            <h2 class="text-xl font-bold mb-4">濒危动物列表</h2> <!-- 侧边栏标题 -->
+            
+            <!-- 筛选器 -->
+            <div class="filter-section"> <!-- 筛选器区域容器 -->
+                <h3 class="filter-title">保护级别</h3> <!-- 保护级别筛选标题 -->
+                <div class="filter-options"> <!-- 保护级别筛选选项容器 -->
+                    <div class="filter-option active" data-filter="all">全部</div> <!-- 全部筛选选项，默认激活 -->
+                    <div class="filter-option" data-filter="CR">极危 (CR)</div> <!-- 极危筛选选项 -->
+                    <div class="filter-option" data-filter="EN">濒危 (EN)</div> <!-- 濒危筛选选项 -->
+                    <div class="filter-option" data-filter="VU">易危 (VU)</div> <!-- 易危筛选选项 -->
+                    <div class="filter-option" data-filter="NT">近危 (NT)</div> <!-- 近危筛选选项 -->
+                </div>
+                
+                <h3 class="filter-title">栖息地类型</h3> <!-- 栖息地类型筛选标题 -->
+                <div class="filter-options"> <!-- 栖息地类型筛选选项容器 -->
+                    <div class="filter-option active" data-habitat="all">全部</div> <!-- 全部栖息地筛选选项，默认激活 -->
+                    <div class="filter-option" data-habitat="森林">森林</div> <!-- 森林栖息地筛选选项 -->
+                    <div class="filter-option" data-habitat="草原">草原</div> <!-- 草原栖息地筛选选项 -->
+                    <div class="filter-option" data-habitat="湿地">湿地</div> <!-- 湿地栖息地筛选选项 -->
+                    <div class="filter-option" data-habitat="河流">河流</div> <!-- 河流栖息地筛选选项 -->
+                </div>
+            </div>
+            
+            <!-- 动物列表 --> 
+            <div class="animal-list" id="animalList"></div> <!-- 动物列表容器，设置ID用于JS动态填充内容 -->
+        </div>
+
+        <!-- 控制面板 -->
+        <div class="control-panel"> <!-- 控制面板容器 -->
+            <div class="control-button-container"> <!-- 控制按钮容器 -->
+                <div class="control-button" id="toggleSidebar"> <!-- 切换侧边栏按钮 -->
+                    <span class="button-tooltip">动物列表</span> <!-- 按钮提示文本 -->
+                    <i class="fa fa-list"></i> <!-- 列表图标 -->
+                </div>
+            </div>
+            
+            <div class="control-button-container"> <!-- 控制按钮容器 -->
+                <div class="control-button" id="toggleAnalysis"> <!-- 切换分析工具按钮 -->
+                    <span class="button-tooltip">分析工具</span> <!-- 按钮提示文本 -->
+                    <i class="fa fa-bar-chart"></i> <!-- 图表图标 -->
+                </div>
+            </div>
+            
+            <div class="control-button-container"> <!-- 控制按钮容器 -->
+                <div class="control-button" id="toggleInfo"> <!-- 切换信息面板按钮 -->
+                    <span class="button-tooltip">动物详情</span> <!-- 按钮提示文本 -->
+                    <i class="fa fa-info-circle"></i> <!-- 信息图标 -->
+                </div>
+            </div>
+            
+            <div class="control-button-container"> <!-- 控制按钮容器 -->
+                <div class="control-button" id="toggleMapType"> <!-- 切换地图类型按钮 -->
+                    <span class="button-tooltip">切换地图</span> <!-- 按钮提示文本 -->
+                    <i class="fa fa-map"></i> <!-- 地图图标 -->
+                </div>
+            </div>
+           
+            <div class="control-button-container"> <!-- 控制按钮容器 -->
+                <div class="control-button" id="resetView"> <!-- 重置视图按钮 -->
+                    <span class="button-tooltip">重置视图</span> <!-- 按钮提示文本 -->
+                    <i class="fa fa-globe"></i> <!-- 地球图标 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 信息面板 -->
+        <div class="info-panel" id="infoPanel"> <!-- 信息面板容器，设置ID用于JS操作 -->
+            <div class="info-header"> <!-- 信息面板头部 -->
+                <h2 class="text-xl font-bold">动物详情</h2> <!-- 信息面板标题 -->
+                <div class="info-close" id="infoClose"></div> <!-- 信息面板关闭按钮 -->
+            </div>
+            
+            <div class="animal-header"> <!-- 动物信息头部 -->
+                <img src="" alt="" class="animal-large-image" id="animalLargeImage"> <!-- 动物大图，设置ID用于JS动态填充 -->
+                
+                <div class="animal-header-info"> <!-- 动物头部信息容器 -->
+                    <h3 class="animal-header-name" id="animalHeaderName">大熊猫</h3> <!-- 动物名称，设置ID用于JS动态填充 -->
+                    <p class="animal-header-scientific" id="animalHeaderScientific">Ailuropoda melanoleuca</p> <!-- 动物学名，设置ID用于JS动态填充 -->
+                    <span class="animal-status-badge status-vu" id="animalStatusBadge">易危 (VU)</span> <!-- 动物保护状态标签，设置ID用于JS动态填充 -->
+                </div>
+            </div>
+            
+            <div class="info-section"> <!-- 信息板块 -->
+                <h3 class="info-section-title">物种描述</h3> <!-- 板块标题 -->
+                <p class="info-text" id="animalDescription">大熊猫是中国特有的珍稀物种，主要分布于四川、陕西和甘肃的高山竹林中。由于栖息地碎片化和
+                    人类活动干扰，野生大熊猫数量曾一度下降，经过多年保护，种群数量有所回升。</p> <!-- 物种描述文本，设置ID用于JS动态填充 -->
+            </div>
+            
+            <div class="info-section"> <!-- 信息板块 -->
+                <h3 class="info-section-title">保护现状</h3> <!-- 板块标题 -->
+                
+                <div class="stats-grid"> <!-- 统计数据网格 -->
+                    <div class="stat-item"> <!-- 统计项 -->
+                        <div class="stat-label">野外种群</div> <!-- 统计标签 -->
+                        <div class="stat-value" id="animalPopulation">约1800只</div> <!-- 统计值，设置ID用于JS动态填充 -->
+                    </div>
+                    
+                    <div class="stat-item"> <!-- 统计项 -->
+                        <div class="stat-label">分布区域</div> <!-- 统计标签 -->
+                        <div class="stat-value" id="animalDistribution">四川、陕西、甘肃</div> <!-- 统计值，设置ID用于JS动态填充 -->
+                    </div>
+                    
+                    <div class="stat-item"> <!-- 统计项 -->
+                        <div class="stat-label">栖息地面积</div> <!-- 统计标签 -->
+                        <div class="stat-value" id="animalHabitat">25,000 km²</div> <!-- 统计值，设置ID用于JS动态填充 -->
+                    </div>
+                    
+                    <div class="stat-item"> <!-- 统计项 -->
+                        <div class="stat-label">保护措施</div> <!-- 统计标签 -->
+                        <div class="stat-value" id="animalConservation">12个自然保护区</div> <!-- 统计值，设置ID用于JS动态填充 -->
+                    </div>
+                </div>
+                
+                <div class="chart-container"> <!-- 图表容器 -->
+                    <canvas id="populationChart"></canvas> <!-- 种群数量图表画布，设置ID用于Chart.js绘制 -->
+                </div>
+            </div>
+            
+            <div class="info-section"> <!-- 信息板块 -->
+                <h3 class="info-section-title">威胁因素</h3> <!-- 板块标题 -->
+                <ul class="list-disc list-inside text-sm text-gray-400 space-y-1" id="animalThreats"> <!-- 威胁因素列表，设置ID用于JS动态填充 -->
+                    <li>栖息地碎片化</li> <!-- 威胁因素项 -->
+                    <li>竹子周期性开花枯死</li> <!-- 威胁因素项 -->
+                    <li>人类活动干扰</li> <!-- 威胁因素项 -->
+                </ul>
+            </div>
+            
+            <div class="info-section"> <!-- 信息板块 -->
+                <h3 class="info-section-title">保护故事</h3> <!-- 板块标题 -->
+                <p class="info-text" id="animalStory">作为全球生物多样性保护的旗舰物种，大熊猫的复兴堪称"教科书级案例"。根据全国大熊猫数量调查和中国四次
+                野外大熊猫调查数据显示，我国圈养大熊猫数量从1990年的104只攀升至2025年的757只，增幅达628%；野外种群从1988年的1114只增至1900余只。这背后是
+                国家公园体系的强力支撑：覆盖川陕甘72%大熊猫栖息地的保护网络，将破碎化林地连成生命廊道。</p> <!-- 保护故事文本，设置ID用于JS动态填充 -->
+            </div>
+        </div>
+        
+        <!-- 时间轴 -->
+        <div class="timeline-container" id="timelineContainer"> <!-- 时间轴容器，设置ID用于JS操作 -->
+            <div class="timeline-header"> <!-- 时间轴头部 -->
+                <div class="timeline-title">栖息地历史变化</div> <!-- 时间轴标题 -->
+                <div class="timeline-year" id="timelineYear">2025</div> <!-- 当前选中年份，设置ID用于JS动态更新 -->
+            </div>
+            <!-- 时间轴滑块，范围1980-2025，默认值2025 -->
+            <input type="range" min="1980" max="2025" value="2025" class="timeline-slider" id="timelineSlider"> 
+            
+            <div class="timeline-markers"> <!-- 时间轴标记容器 -->
+                <div class="timeline-marker">1980</div> <!-- 时间标记 -->
+                <div class="timeline-marker">1990</div> <!-- 时间标记 -->
+                <div class="timeline-marker">2000</div> <!-- 时间标记 -->
+                <div class="timeline-marker">2010</div> <!-- 时间标记 -->
+                <div class="timeline-marker">2020</div> <!-- 时间标记 -->
+                <div class="timeline-marker">2025</div> <!-- 时间标记 -->
+            </div>
+        </div>
+        
+        <!-- 分析工具面板 -->
+        <div class="analysis-panel" id="analysisPanel"> <!-- 分析工具面板容器，设置ID用于JS操作 -->
+            <div class="analysis-header"> <!-- 分析面板头部 -->
+                <h2 class="analysis-title">热点分析工具</h2> <!-- 分析面板标题 -->
+                <div class="analysis-close" id="analysisClose"> <!-- 分析面板关闭按钮 -->
+                    <i class="fa fa-times"></i> <!-- 关闭图标 -->
+                </div>
+            </div>
+            
+            <div class="analysis-content"> <!-- 分析面板内容区域 -->
+                <div class="analysis-options"> <!-- 分析选项区域 -->
+                    <h3 class="text-lg font-semibold mb-4">选择分析选项</h3> <!-- 分析选项标题 -->
+                    
+                    <div class="analysis-option"> <!-- 分析选项 -->
+                        <input type="checkbox" id="option1" checked> <!-- 选项复选框，默认选中 -->
+                        <label for="option1">物种分布密度热力图</label> <!-- 选项标签 -->
+                    </div>
+                    
+                    <div class="analysis-option"> <!-- 分析选项 -->
+                        <input type="checkbox" id="option2" checked> <!-- 选项复选框，默认选中 -->
+                        <label for="option2">保护级别分类显示</label> <!-- 选项标签 -->
+                    </div>
+                    
+                    <div class="analysis-option"> <!-- 分析选项 -->
+                        <input type="checkbox" id="option3"> <!-- 选项复选框 -->
+                        <label for="option3">栖息地质量评估</label> <!-- 选项标签 -->
+                    </div>
+                    
+                    <div class="analysis-option"> <!-- 分析选项 -->
+                        <input type="checkbox" id="option4"> <!-- 选项复选框 -->
+                        <label for="option4">威胁因素分析</label> <!-- 选项标签 -->
+                    </div>
+                    
+                    <div class="analysis-option"> <!-- 分析选项 -->
+                        <input type="checkbox" id="option5"> <!-- 选项复选框 -->
+                        <label for="option5">时间序列对比（1980-2025）</label> <!-- 选项标签 -->
+                    </div>
+                    
+                    <div class="mt-6"> <!--  marginTop为6的容器 -->
+                        <h3 class="text-lg font-semibold mb-4">选择物种</h3> <!-- 物种选择标题 -->
+                        
+                        <div class="filter-options"> <!-- 物种筛选选项容器 -->
+                            <div class="filter-option active" data-species="all">全部物种</div> <!-- 全部物种选项，默认激活 -->
+                            <!-- 哺乳动物 -->
+                            <div class="filter-option" data-species="giant_panda">大熊猫</div> <!-- 大熊猫选项 -->
+                            <div class="filter-option" data-species="golden_snub_nosed_monkey">金丝猴</div> <!-- 金丝猴选项 -->
+                            <div class="filter-option" data-species="tibetan_antelope">藏羚羊</div> <!-- 藏羚羊选项 -->
+                            <div class="filter-option" data-species="south_china_tiger">华南虎</div> <!-- 华南虎选项 -->
+                            <div class="filter-option" data-species="white_baikal_seal">白鱀豚</div> <!-- 白鱀豚选项 -->
+                            <div class="filter-option" data-species="hainan_elds_deer">海南坡鹿</div> <!-- 海南坡鹿选项 -->
+                            <div class="filter-option" data-species="guizhou_monkey">黔金丝猴</div> <!-- 黔金丝猴选项 -->
+                            <div class="filter-option" data-species="hainan_gibbon">海南长臂猿</div> <!-- 海南长臂猿选项 -->
+                            <div class="filter-option" data-species="amur_tiger">东北虎</div> <!-- 东北虎选项 -->
+                            <div class="filter-option" data-species="elk">麋鹿</div> <!-- 麋鹿选项 -->
+                            <div class="filter-option" data-species="przewalski_horse">普氏野马</div> <!-- 普氏野马选项 -->
+                            <div class="filter-option" data-species="wild_camel">野骆驼</div> <!-- 野骆驼选项 -->
+                            <div class="filter-option" data-species="chinese_pangolin">中华穿山甲</div> <!-- 中华穿山甲选项 -->
+                            <div class="filter-option" data-species="dhole">豺</div> <!-- 豺选项 -->
+                            <div class="filter-option" data-species="forest_musk_deer">林麝</div> <!-- 林麝选项 -->
+                            <div class="filter-option" data-species="dugong">儒艮</div> <!-- 儒艮选项 -->
+                            <div class="filter-option" data-species="beaver">河狸</div> <!-- 河狸选项 -->
+                            <div class="filter-option" data-species="seal">西太平洋斑海豹</div> <!-- 西太平洋斑海豹选项 -->
+                            <div class="filter-option" data-species="snow_leopard">雪豹</div> <!-- 雪豹选项 -->
+                            <!-- 鸟类 --> 
+                            <div class="filter-option" data-species="crested_ibis">朱鹮</div> <!-- 朱鹮选项 -->
+                            <div class="filter-option" data-species="chinese_crested_tern">中华凤头燕鸥</div> <!-- 中华凤头燕鸥选项 -->
+                            <div class="filter-option" data-species="baer_pochard">青头潜鸭</div> <!-- 青头潜鸭选项 -->
+                            <div class="filter-option" data-species="chinese_merganser">中华秋沙鸭</div> <!-- 中华秋沙鸭选项 -->
+                            <div class="filter-option" data-species="red_crowned_crane">丹顶鹤</div> <!-- 丹顶鹤选项 -->
+                            <div class="filter-option" data-species="siberian_crane">白鹤</div> <!-- 白鹤选项 -->
+                            <div class="filter-option" data-species="black_billed_gull">黑嘴端凤头燕鸥</div> <!-- 黑嘴端凤头燕鸥选项 -->
+                            <div class="filter-option" data-species="swan_goose">鸿雁</div> <!-- 鸿雁选项 -->
+                            <div class="filter-option" data-species="greater_spotted_eagle">乌雕</div> <!-- 乌雕选项 -->
+                            <div class="filter-option" data-species="hooded_crane">白头鹤</div> <!-- 白头鹤选项 -->
+                            <div class="filter-option" data-species="black_necked_pheasant">黑颈长尾雉</div> <!-- 黑颈长尾雉选项 -->
+                            <div class="filter-option" data-species="black_necked_crane">黑颈鹤</div> <!-- 黑颈鹤选项 -->
+                            <!-- 爬行动物 -->
+                            <div class="filter-option" data-species="alligator">扬子鳄</div> <!-- 扬子鳄选项 -->
+                            <div class="filter-option" data-species="chinese_crocodile_lizard">鳄蜥</div> <!-- 鳄蜥选项 -->
+                            <div class="filter-option" data-species="asian_giant_softshell_turtle">鼋</div> <!-- 鼋选项 -->
+                            <div class="filter-option" data-species="yangtze_giant_softshell_turtle">斑鳖</div> <!-- 斑鳖选项 -->
+                            <div class="filter-option" data-species="hawksbill_turtle">玳瑁</div> <!-- 玳瑁选项 -->
+                            <div class="filter-option" data-species="green_sea_turtle">绿海龟</div> <!-- 绿海龟选项 -->
+                            <div class="filter-option" data-species="burmese_tortoise">缅甸陆龟</div> <!-- 缅甸陆龟选项 -->
+                            <div class="filter-option" data-species="four_eyed_turtle">四眼斑水龟</div> <!-- 四眼斑水龟选项 -->
+                            <div class="filter-option" data-species="yingde_gecko">英德睑虎</div> <!-- 英德睑虎选项 -->
+                            <div class="filter-option" data-species="bawangling_gecko">霸王岭睑虎</div> <!-- 霸王岭睑虎选项 -->
+                            <div class="filter-option" data-species="chinese_softshell_turtle">山瑞鳖</div> <!-- 山瑞鳖选项 -->
+                            <div class="filter-option" data-species="hot_spring_snake">四川温泉蛇</div> <!-- 四川温泉蛇选项 -->
+                            <div class="filter-option" data-species="huanren_skink">桓仁滑蜥</div> <!-- 桓仁滑蜥选项 -->
+                            <!-- 两栖动物 -->
+                            <div class="filter-option" data-species="chinese_giant_salamander">大鲵</div> <!-- 大鲵选项 -->
+                            <div class="filter-option" data-species="sichuan_newt">四川疣螈</div> <!-- 四川疣螈选项 -->
+                            <div class="filter-option" data-species="oriental_fire_bellied_toad">东方铃蟾</div> <!-- 东方铃蟾选项 -->
+                            <div class="filter-option" data-species="yunnan_pygmy_frog">云南小狭口蛙</div> <!-- 云南小狭口蛙选项 -->
+                            <div class="filter-option" data-species="giant_spiny_frog">棘胸蛙</div> <!-- 棘胸蛙选项 -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="analysis-results"> <!-- 分析结果区域 -->
+                    <h3 class="analysis-result-title">分析结果</h3> <!-- 分析结果标题 -->                   
+                    <div class="analysis-chart-container"> <!-- 分析图表容器 -->
+                        <canvas id="analysisChart"></canvas> <!-- 分析图表画布，设置ID用于Chart.js绘制 -->
+                    </div>                   
+                    <div class="analysis-result-content"> <!-- 分析结果内容 -->
+                        <p>当前分析显示，大熊猫栖息地面积从1980年至2025年增加了约20%，主要得益于保护措施的实施。然而，栖息地碎片化问题仍然存在，
+                        需要进一步加强生态廊道建设。</p> <!-- 分析结果文本 -->                     
+                        <p class="mt-2">保护建议：</p> <!-- 保护建议标题 -->
+                        <ul class="list-disc list-inside text-sm mt-1 space-y-1"> <!-- 保护建议列表 -->
+                            <li>加强现有保护区之间的连接</li> <!-- 保护建议项 -->
+                            <li>扩大栖息地恢复项目</li> <!-- 保护建议项 -->
+                            <li>减少人类活动干扰</li> <!-- 保护建议项 -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="analysis-actions"> <!-- 分析操作按钮区域 -->
+                <div class="glass-button" id="exportReportButton"> <!-- 导出报告按钮 -->
+                    <div class="glass-button-content">
+                        导出报告
+                    </div>
+                </div>
+                
+                <div class="glass-button" id="applyToMapButton"> <!-- 应用到地图按钮 -->
+                    <div class="glass-button-content">
+                        应用到地图
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="cesiumContainer"></div> <!-- Cesium 3D地图容器 -->
+    <div id="gaodeMapContainer"></div> <!-- 高德地图容器 -->
+    
+</body>
+</html>

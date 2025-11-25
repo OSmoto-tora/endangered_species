@@ -1,0 +1,1176 @@
+<!DOCTYPE html> <!-- 声明文档类型为HTML5 -->
+<html lang="en"> <!-- HTML根元素，语言为英文 -->
+<head> <!-- 头部区域，包含文档元数据 -->
+    <meta charset="UTF-8"> <!-- 字符编码设置为UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 视口设置，适配移动设备 -->
+    <title>中国濒危动物|物种分布</title> <!-- 网页标题 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@7.3.0/ol.css"> <!-- 引入OpenLayers地图库的CSS样式 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- 引入Font Awesome图标库 -->
+    <link rel=" stylesheet" href="./style.css"> <!-- 引入自定义全局样式表 -->
+    <link rel=" stylesheet" href="./map2D_style.css"> <!-- 引入地图页面专用样式表 -->
+</head>
+<body> <!-- 页面主体内容 -->
+    <!-- 导航栏 -->
+    <div class="header"> <!-- 头部导航容器 -->
+        <div class="logo-container"> <!-- Logo容器 -->
+            <div class="logo"> <!-- Logo图片容器 -->
+                <img src="./image/4.png" alt="网站logo"> <!-- 网站Logo图片 -->
+            </div>
+            <div class="logo-title">中国濒危动物多维分析系统</div> <!-- 网站标题 -->
+        </div>
+        <ul class="nav"> <!-- 导航菜单 -->
+            <li><a href="index_2.html">首页</a></li> <!-- 首页导航链接 -->
+            <li><a href="map2D_3.html">物种分布</a></li> <!-- 物种分布页面链接（当前页） -->
+            <li><a href="map3D_4.html">栖息地可视化</a></li> <!-- 栖息地可视化页面链接 -->
+        </ul>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="container"> <!-- 页面主要内容容器 -->
+        <!-- 侧边栏 -->
+        <div class="sidebar"> <!-- 侧边栏容器 -->
+            <div class="sidebar-header"> <!-- 侧边栏头部 -->
+                <i class="fas fa-paw"></i> <!-- 爪子图标 -->
+                <h1>濒危动物</h1> <!-- 侧边栏标题 -->
+            </div>
+            
+            <div class="search-box"> <!-- 搜索框容器 -->
+                <input type="text" placeholder="搜索动物..."> <!-- 动物搜索输入框 -->
+            </div>
+            
+            <div class="animal-list"> <!-- 动物列表容器 -->
+                <div class="animal-category"> <!-- 哺乳动物分类容器 -->
+                    <div class="category-title"> <!-- 分类标题 -->
+                        <h3><i class="fas fa-caret-down"></i> 哺乳动物</h3> <!-- 分类名称及下拉图标 -->
+                        <span>15种</span> <!-- 该分类下的物种数量 -->
+                    </div>
+                    <div class="animal-items"> <!-- 动物项列表 -->
+                        <div class="animal-item" data-animal="giant panda"> <!-- 大熊猫项，数据属性存储动物标识 -->
+                            <i class="fas fa-paw"></i> 大熊猫 <!-- 图标及动物名称 -->
+                        </div>
+                        <div class="animal-item" data-animal="hainan gibbon"> <!-- 海南长臂猿项 -->
+                            <i class="fas fa-paw"></i> 海南长臂猿
+                        </div>
+                        <div class="animal-item" data-animal="guizhou golden Mmonkey"> <!-- 黔金丝猴项 -->
+                            <i class="fas fa-paw"></i> 黔金丝猴
+                        </div>
+                        <div class="animal-item" data-animal="sichuan golden monkey"> <!-- 川金丝猴项 -->
+                            <i class="fas fa-paw"></i> 川金丝猴
+                        </div>
+                        <div class="animal-item" data-animal="amur tiger"> <!-- 东北虎项 -->
+                            <i class="fas fa-paw"></i> 东北虎
+                        </div>
+                        <div class="animal-item" data-animal="south china tiger"> <!-- 华南虎项 -->
+                            <i class="fas fa-paw"></i> 华南虎
+                        </div>
+                        <div class="animal-item" data-animal="deer"> <!-- 麋鹿项 -->
+                            <i class="fas fa-paw"></i> 麋鹿
+                        </div>
+                        <div class="animal-item" data-animal="horse"> <!-- 普氏野马项 -->
+                            <i class="fas fa-paw"></i> 普氏野马
+                        </div>
+                        <div class="animal-item" data-animal="camel"> <!-- 野骆驼项 -->
+                            <i class="fas fa-paw"></i> 野骆驼
+                        </div>
+                        <div class="animal-item" data-animal="pangolin"> <!-- 中华穿山甲项 -->
+                            <i class="fas fa-paw"></i> 中华穿山甲
+                        </div>
+                        <div class="animal-item" data-animal="dhole"> <!-- 豺项 -->
+                            <i class="fas fa-paw"></i> 豺
+                        </div>
+                        <div class="animal-item" data-animal="forestmuskdeer"> <!-- 林麝项 -->
+                            <i class="fas fa-paw"></i> 林麝
+                        </div>
+                        <div class="animal-item" data-animal="dugong"> <!-- 儒艮项 -->
+                            <i class="fas fa-paw"></i> 儒艮
+                        </div>
+                        <div class="animal-item" data-animal="beaver"> <!-- 河狸项 -->
+                            <i class="fas fa-paw"></i> 河狸
+                        </div>
+                        <div class="animal-item" data-animal="seal"> <!-- 西太平洋斑海豹项 -->
+                            <i class="fas fa-paw"></i> 西太平洋斑海豹
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animal-category"> <!-- 鸟类分类容器 -->
+                    <div class="category-title"> <!-- 分类标题 -->
+                        <h3><i class="fas fa-caret-down"></i> 鸟类</h3> <!-- 分类名称及下拉图标 -->
+                        <span>11种</span> <!-- 该分类下的物种数量 -->
+                    </div>
+                    <div class="animal-items"> <!-- 动物项列表 -->
+                        <div class="animal-item" data-animal="ibis"> <!-- 朱鹮项 -->
+                            <i class="fas fa-dove"></i> 朱鹮 <!-- 鸟类图标 -->
+                        </div>
+                        <div class="animal-item" data-animal="tern"> <!-- 中华凤头燕鸥项 -->
+                            <i class="fas fa-dove"></i> 中华凤头燕鸥
+                        </div>
+                        <div class="animal-item" data-animal="pochard"> <!-- 青头潜鸭项 -->
+                            <i class="fas fa-dove"></i> 青头潜鸭
+                        </div>
+                        <div class="animal-item" data-animal="merganser"> <!-- 中华秋沙鸭项 -->
+                            <i class="fas fa-dove"></i> 中华秋沙鸭
+                        </div>
+                        <div class="animal-item" data-animal="red-crowned crane"> <!-- 丹顶鹤项 -->
+                            <i class="fas fa-dove"></i> 丹顶鹤
+                        </div>
+                        <div class="animal-item" data-animal="siberian crane"> <!-- 白鹤项 -->
+                            <i class="fas fa-dove"></i> 白鹤
+                        </div>
+                        <div class="animal-item" data-animal="gull"> <!-- 黑嘴端凤头燕鸥项 -->
+                            <i class="fas fa-dove"></i> 黑嘴端凤头燕鸥
+                        </div>
+                        <div class="animal-item" data-animal="goose"> <!-- 鸿雁项 -->
+                            <i class="fas fa-dove"></i> 鸿雁
+                        </div>
+                        <div class="animal-item" data-animal="eagle"> <!-- 乌雕项 -->
+                            <i class="fas fa-dove"></i> 乌雕
+                        </div>
+                        <div class="animal-item" data-animal="hooded crane"> <!-- 白头鹤项 -->
+                            <i class="fas fa-dove"></i> 白头鹤
+                        </div>
+                        <div class="animal-item" data-animal="pheasant"> <!-- 黑颈长尾雉项 -->
+                            <i class="fas fa-dove"></i> 黑颈长尾雉
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animal-category"> <!-- 爬行动物分类容器 -->
+                    <div class="category-title"> <!-- 分类标题 -->
+                        <h3><i class="fas fa-caret-down"></i> 爬行动物</h3> <!-- 分类名称及下拉图标 -->
+                        <span>13种</span> <!-- 该分类下的物种数量 -->
+                    </div>
+                    <div class="animal-items"> <!-- 动物项列表 -->
+                        <div class="animal-item" data-animal="lizard"> <!-- 鳄蜥项 -->
+                            <i class="fas fa-dragon"></i> 鳄蜥 <!-- 爬行动物图标 -->
+                        </div>
+                        <div class="animal-item" data-animal="turtle"> <!-- 鼋项 -->
+                            <i class="fas fa-dragon"></i> 鼋
+                        </div>
+                        <div class="animal-item" data-animal="softshell"> <!-- 斑鳖项 -->
+                            <i class="fas fa-dragon"></i> 斑鳖
+                        </div>
+                        <div class="animal-item" data-animal="alligator"> <!-- 扬子鳄项 -->
+                            <i class="fas fa-dragon"></i> 扬子鳄
+                        </div>
+                        <div class="animal-item" data-animal="hawksbill"> <!-- 玳瑁项 -->
+                            <i class="fas fa-dragon"></i> 玳瑁
+                        </div>
+                        <div class="animal-item" data-animal="green"> <!-- 绿海龟项 -->
+                            <i class="fas fa-dragon"></i> 绿海龟
+                        </div>
+                        <div class="animal-item" data-animal="brown tortoise"> <!-- 缅甸陆龟项 -->
+                            <i class="fas fa-dragon"></i> 缅甸陆龟
+                        </div>
+                        <div class="animal-item" data-animal="four-eyed turtle"> <!-- 四眼斑水龟项 -->
+                            <i class="fas fa-dragon"></i> 四眼斑水龟
+                        </div>
+                        <div class="animal-item" data-animal="gecko"> <!-- 英德睑虎项 -->
+                            <i class="fas fa-dragon"></i> 英德睑虎
+                        </div>
+                        <div class="animal-item" data-animal="leopard gecko"> <!-- 霸王岭睑虎项 -->
+                            <i class="fas fa-dragon"></i> 霸王岭睑虎
+                        </div>
+                        <div class="animal-item" data-animal="softshell turtle"> <!-- 山瑞鳖项 -->
+                            <i class="fas fa-dragon"></i> 山瑞鳖
+                        </div>
+                        <div class="animal-item" data-animal="snake"> <!-- 四川温泉蛇项 -->
+                            <i class="fas fa-dragon"></i> 四川温泉蛇
+                        </div>
+                        <div class="animal-item" data-animal="skink"> <!-- 桓仁滑蜥项 -->
+                            <i class="fas fa-dragon"></i> 桓仁滑蜥
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 地图容器 -->
+        <div class="map-container"> <!-- 地图容器 -->
+            <div id="map"></div> <!-- 地图渲染的DOM元素 -->
+            
+            <!-- 工具栏 -->
+            <div class="toolbar"> <!-- 工具栏容器 -->
+                <div class="tool-group"> <!-- 地图工具组 -->
+                    <h4>地图工具</h4> <!-- 工具组标题 -->
+                    <div class="tool-btn" id="pan-tool"> <!-- 平移工具按钮 -->
+                        <i class="fas fa-hand-pointer"></i> 平移 <!-- 工具图标及名称 -->
+                    </div>
+                    <div class="tool-btn" id="zoom-tool"> <!-- 缩放工具按钮 -->
+                        <i class="fas fa-search-plus"></i> 缩放
+                    </div>
+                </div>
+                
+                <div class="tool-group"> <!-- 绘图工具组 -->
+                    <h4>绘图工具</h4> <!-- 工具组标题 -->
+                    <div class="tool-btn" id="point-tool"> <!-- 标记点工具按钮 -->
+                        <i class="fas fa-map-marker-alt"></i> 标记点
+                    </div>
+                    <div class="tool-btn" id="line-tool"> <!-- 绘制线工具按钮 -->
+                        <i class="fas fa-minus"></i> 绘制线
+                    </div>
+                    <div class="tool-btn" id="polygon-tool"> <!-- 绘制面工具按钮 -->
+                        <i class="fas fa-square"></i> 绘制面
+                    </div>
+                    <div class="tool-btn" id="clear-last-tool"> <!-- 撤销工具按钮 -->
+                        <i class="fas fa-undo"></i> 撤销
+                    </div>
+                    <div class="tool-btn" id="clear-all-tool"> <!-- 清除工具按钮 -->
+                        <i class="fas fa-trash"></i> 清除
+                    </div>
+                </div>
+                
+                <div class="tool-group"> <!-- 测量工具组 -->
+                    <h4>测量工具</h4> <!-- 工具组标题 -->
+                    <div class="tool-btn" id="measure-length"> <!-- 测量距离工具按钮 -->
+                        <i class="fas fa-ruler"></i> 测量距离
+                    </div>
+                    <div class="tool-btn" id="measure-area"> <!-- 测量面积工具按钮 -->
+                        <i class="fas fa-ruler-combined"></i> 测量面积
+                    </div>
+                    <div class="tool-btn" id="clear-measure"> <!-- 清除测量工具按钮 -->
+                        <i class="fas fa-trash"></i> 清除
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 图层控制 -->
+            <div class="layer-control"> <!-- 图层控制容器 -->
+                <div class="layer-control-header"> <!-- 图层控制头部 -->
+                    <h4>图层控制</h4> <!-- 图层控制标题 -->
+                    <button class="layer-control-toggle" id="toggle-layer-control"> <!-- 图层控制折叠按钮 -->
+                        <i class="fas fa-chevron-up"></i> <!-- 折叠图标 -->
+                    </button>
+                </div>
+                <div class="layer-group"> <!-- 动物分布图层组 -->
+                    <div class="layer-group-title" data-group="animal"> <!-- 图层组标题 -->
+                        <i class="fas fa-paw"></i> 动物分布 <!-- 图标及名称 -->
+                    </div>
+                    <div class="layer-group-content"> <!-- 图层组内容 -->
+                        <div class="layer-item"> <!-- 动物分布点图层项 -->
+                            <input type="checkbox" id="animal-points-layer" checked> <!-- 图层显示开关（默认勾选） -->
+                            <label for="animal-points-layer">濒危动物分布点</label> <!-- 图层标签 -->
+                            <div class="layer-item-actions"> <!-- 图层操作按钮组 -->
+                                <button class="layer-action" data-layer="animal-points" data-action="opacity"> <!-- 透明度调整按钮 -->
+                                    <i class="fas fa-adjust"></i> <!-- 透明度图标 -->
+                                </button>
+                                <button class="layer-action" data-layer="animal-points" data-action="style"> <!-- 样式调整按钮 -->
+                                    <i class="fas fa-palette"></i> <!-- 样式图标 -->
+                                </button>
+                            </div>
+                        </div>                    
+                    </div>
+                    <div class="layer-opacity-container" id="animal-points-opacity"> <!-- 透明度控制容器 -->
+                        <input type="range" class="layer-opacity" id="animal-points-opacity-slider" 
+                               min="0" max="1" step="0.1" value="1"> <!-- 透明度滑块（0-1范围，步长0.1，默认1） -->
+                        <div class="opacity-value">100%</div> <!-- 透明度百分比显示 -->
+                    </div>
+                    <div class="layer-style-panel" id="animal-points-style"> <!-- 样式面板容器 -->
+                        <div class="style-option"> <!-- 点颜色样式选项 -->
+                            <label>点颜色:</label> <!-- 颜色标签 -->
+                            <input type="color" id="animal-points-color" value="#ff0000"> <!-- 颜色选择器（默认红色） -->
+                            <div class="color-preview" style="background-color: #ff0000;"></div> <!-- 颜色预览框 -->
+                        </div>
+                        <div class="style-option"> <!-- 点大小样式选项 -->
+                            <label>点大小:</label> <!-- 大小标签 -->
+                            <input type="range" id="animal-points-size" min="5" max="15" value="8"> <!-- 大小滑块（5-15范围，默认8） -->
+                            <span id="animal-points-size-value">8px</span> <!-- 大小值显示 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 保护区图层组 -->
+                <div class="layer-group"> <!-- 保护区图层组 -->
+                    <div class="layer-group-title"> <!-- 图层组标题 -->
+                        <i class="fas fa-tree"></i> 保护区 <!-- 图标及名称 -->
+                    </div>
+                    <div class="layer-group-content"> <!-- 图层组内容 -->
+                        <div class="layer-item"> <!-- 自然保护区图层项 -->
+                            <input type="checkbox" id="reserve-layer" checked> <!-- 图层显示开关（默认勾选） -->
+                            <label for="reserve-layer">自然保护区</label> <!-- 图层标签 -->
+                            <div class="layer-item-actions"> <!-- 图层操作按钮组 -->
+                                <button class="layer-action" data-layer="reserve" data-action="opacity"> <!-- 透明度调整按钮 -->
+                                    <i class="fas fa-adjust"></i> <!-- 透明度图标 -->
+                                </button>
+                            </div>
+                        </div>
+                        <div class="layer-opacity-container" id="reserve-opacity"> <!-- 透明度控制容器 -->
+                            <input type="range" class="layer-opacity" id="reserve-opacity-slider" 
+                                min="0" max="1" step="0.1" value="0.7"> <!-- 透明度滑块（0-1范围，步长0.1，默认0.7） -->
+                                <div class="opacity-value">70%</div> <!-- 透明度百分比显示 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 坐标显示 -->
+            <div class="coordinate-display"> <!-- 坐标显示容器 -->
+                经度: 104.06° 纬度: 30.65° 缩放级别: 5 <!-- 坐标和缩放级别信息（默认值） -->
+            </div>
+            
+            <!-- 信息面板 -->
+            <div class="info-panel" id="info-panel"> <!-- 动物信息面板容器 -->
+                <div class="info-header"> <!-- 信息面板头部 -->
+                    <h3>动物信息</h3> <!-- 面板标题 -->
+                    <i class="fas fa-times" id="close-info"></i> <!-- 关闭按钮 -->
+                </div>
+                <div class="info-content"> <!-- 信息面板内容 -->
+                    <div class="animal-detail active" id="giant panda-info"> <!-- 大熊猫详细信息 -->
+                        <div class="animal-image"> <!-- 动物图片容器 -->
+                            <img src="./image/大熊猫.jpg" alt="大熊猫" class="animal-detail_img"> <!-- 大熊猫图片 -->
+                        </div>
+                        <h4>大熊猫</h4> <!-- 动物名称 -->
+                        <p>食肉目大熊猫科特有物种，有着黑白相间的皮毛，以竹子为主要食物，是生物多样性保护的旗舰物种。</p> <!-- 动物描述 -->
+                        <div class="animal-stats"> <!-- 动物统计数据容器 -->
+                            <div class="stat-item"> <!-- 野外数量统计项 -->
+                                <div class="stat-value">1,864</div> <!-- 数量值 -->
+                                <div class="stat-label">野外数量</div> <!-- 数量标签 -->
+                            </div>
+                            <div class="stat-item"> <!-- 保护级别统计项 -->
+                                <div class="stat-value">易危</div> <!-- 级别值 -->
+                                <div class="stat-label">保护级别</div> <!-- 级别标签 -->
+                            </div>
+                            <div class="stat-item"> <!-- 保护区数量统计项 -->
+                                <div class="stat-value">67</div> <!-- 数量值 -->
+                                <div class="stat-label">保护区</div> <!-- 数量标签 -->
+                            </div>
+                        </div>
+                    </div>           
+                    <!-- 以下动物信息代码注释同大熊猫信息面板注释内容-->
+                    <div class="animal-detail" id="hainan gibbon-info">
+                        <div class="animal-image">
+                            <img src="./image/海南长臂猿.jpg" alt="海南长臂猿" class="animal-detail_img">
+                        </div>
+                        <h4>海南长臂猿</h4>
+                        <p>中国特有长臂猿物种，仅分布于海南热带雨林，擅长攀缘，以榕树、黄桐等植物果实为食，有 “雨林歌王” 之称。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">42</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="guizhou golden Mmonkey-info">
+                        <div class="animal-image">
+                            <img src="./image/黔金丝猴.jpg" alt="黔金丝猴" class="animal-detail_img">
+                        </div>
+                        <h4>黔金丝猴</h4>
+                        <p>仅栖息于贵州梵净山，毛色以灰褐为主，头顶有金黄色冠毛，是金丝猴家族中数量最少的物种之一。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">850</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="sichuan golden monkey-info">
+                        <div class="animal-image">
+                            <img src="./image/川金丝猴.jpg" alt="川金丝猴" class="animal-detail_img">
+                        </div>
+                        <h4>川金丝猴</h4>
+                        <p>毛发呈金黄色，主要分布于秦岭、神农架等区域，具有独特的四层式社会结构，对研究灵长类社会演化有重要意义。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">1900</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">2</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="amur tiger-info">
+                        <div class="animal-image">
+                            <img src="./image/东北虎.png" alt="东北虎" class="animal-detail_img">
+                        </div>
+                        <h4>东北虎</h4>
+                        <p>现存体重最大的肉食性猫科动物，额头横纹形似 “王” 字，主要分布于中国东北及俄罗斯远东地区。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">60</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="south china tiger-info">
+                        <div class="animal-image">
+                            <img src="./image/华南虎.jpg" alt="华南虎" class="animal-detail_img">>
+                        </div>
+                        <h4>华南虎</h4>
+                        <p>中国特有虎亚种，曾广泛分布于华南、华东等地，目前无确切野外存活个体记录，处于野外灭绝状态。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">灭绝</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">灭绝</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="deer-info">
+                        <div class="animal-image">
+                            <img src="./image/麋鹿.jpg" alt="麋鹿" class="animal-detail_img">
+                        </div>
+                        <h4>麋鹿</h4>
+                        <p>俗称 “四不像”，角似鹿、面似马、蹄似牛、尾似驴，中国特有鹿种，曾一度野外消失。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">灭绝</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">易危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="horse-info">
+                        <div class="animal-image">
+                            <img src="./image/普氏野马.jpg" alt="普氏野马" class="animal-detail_img">
+                        </div>
+                        <h4>普氏野马</h4>
+                        <p>地球上唯一存活的野生马种，外形似家马但体型更小，耐力强，适应荒漠环境。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">110-130</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="camel-info">
+                        <div class="animal-image">
+                            <img src="./image/野骆驼.jpg" alt="野骆驼" class="animal-detail_img">
+                        </div>
+                        <h4>野骆驼</h4>
+                        <p>适应极端荒漠环境，能长时间不饮水，分布于新疆、甘肃及邻近蒙古地区，是极度珍稀的骆驼亚种。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">＜1000</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="pangolin-info">
+                        <div class="animal-image">
+                            <img src="./image/中华穿山甲.jpg" alt="中华穿山甲" class="animal-detail_img">
+                        </div>
+                        <h4>中国穿山甲</h4>
+                        <p>全身覆盖鳞甲，以白蚁、蚂蚁为食，遇危险蜷缩成球状，此前因非法捕猎种群锐减。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">极度稀少</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">无专属</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="dhole-info">
+                        <div class="animal-image">
+                            <img src="./image/豺.jpg" alt="豺" class="animal-detail_img">
+                        </div>
+                        <h4>豺</h4>
+                        <p>外形似狼但体型更小，毛色红棕为主，喜群居，主要以鹿类、啮齿类为食，曾广泛分布，后因栖息地破坏数量骤减。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">＜100</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">无专属</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="forestmuskdeer-info">
+                        <div class="animal-image">
+                            <img src="./image/林麝.jpg" alt="林麝" class="animal-detail_img">
+                        </div>
+                        <h4>林麝</h4>
+                        <p>体型较小，雄性有香囊，分泌的麝香是名贵药材，因过度捕猎曾濒临灭绝。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">2w-3w</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">多个</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="dugong-info">
+                        <div class="animal-image">
+                            <img src="./image/儒艮.jpg" alt="儒艮" class="animal-detail_img">
+                        </div>
+                        <h4>儒艮</h4>
+                        <p>俗称 “美人鱼”，海牛目物种，主要栖息于广西沿海浅海区域，以海草为食。</p>
+                        
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">0</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">易危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="beaver-info">
+                        <div class="animal-image">
+                            <img src="./image/河狸.jpg" alt="河狸" class="animal-detail_img">
+                        </div>
+                        <h4>河狸</h4>
+                        <p>擅长筑坝，对调节湿地生态有重要作用，主要分布于新疆阿勒泰地区河流沿岸。</p>
+                        
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">500-800</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="seal-info">
+                        <div class="animal-image">
+                            <img src="./image/西太平洋斑海豹.jpg" alt="西太平洋斑海豹" class="animal-detail_img">
+                        </div>
+                        <h4>西太平洋斑海豹</h4>
+                        <p>唯一在我国海域繁殖的海豹种类，主要栖息于渤海及黄海北部海域，繁殖期依赖冰面。</p>
+                        
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">＜2000</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="ibis-info">
+                        <div class="animal-image">
+                            <img src="./image/朱鹮.jpg" alt="朱鹮" class="animal-detail_img">
+                        </div>
+                        <h4>朱鹮</h4>
+                        <p>有着 “东方红宝石” 之称，体羽洁白，翅尖和脸部呈红色，对栖息环境的水质和植被要求极高，是东亚地区特有鸟类。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">3000</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="tern-info">
+                        <div class="animal-image">
+                            <img src="./image/中华凤头燕鸥.jpg" alt="中华凤头燕鸥" class="animal-detail_img">
+                        </div>
+                        <h4>中华凤头燕鸥</h4>
+                        <p>被称为 “神话之鸟”，体型中等，喙尖黑色，头顶有黑色羽冠，繁殖期羽色有明显变化，对繁殖地的海岛环境要求苛刻。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">200</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="pochard-info">
+                        <div class="animal-image">
+                            <img src="./image/青头潜鸭.jpg" alt="青头潜鸭" class="animal-detail_img">
+                        </div>
+                        <h4>青头潜鸭</h4>
+                        <p>中型潜鸭，雄鸟头部呈青绿色光泽，雌鸟头部棕褐色，主要栖息于开阔平原湖泊、沼泽地带，以水生植物和软体动物为食。</p>  
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">2555</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">16</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="merganser-info">
+                        <div class="animal-image">
+                            <img src="./image/中华秋沙鸭.jpg" alt="中华秋沙鸭" class="animal-detail_img">
+                        </div>
+                        <h4>中华秋沙鸭</h4>
+                        <p>中型鸭类，雄鸟头部呈绿色光泽，眼后有白色斑纹，嘴形侧扁具锯齿，是唯一以鱼类为主食的鸭类，繁殖期依赖湍急河流的树洞。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">2400-4500 </div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3+</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="storkd-info">
+                        <div class="animal-image">
+                            <img src="./image/东方白鹳.jpg" alt="东方白鹳" class="animal-detail_img">
+                        </div>
+                        <h4>东方白鹳</h4>
+                        <p>大型涉禽，通体白色，翅尖黑色，嘴和脚红色，栖息于开阔平原、沼泽、湖泊，以鱼类、两栖类为食，繁殖期依赖高大树木筑巢。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">＞100</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="red-crowned crane-info">
+                        <div class="animal-image">
+                            <img src="./image/丹顶鹤.jpg" alt="丹顶鹤" class="animal-detail_img">
+                        </div>
+                        <h4>丹顶鹤</h4>
+                        <p>大型涉禽，通体雪白，头顶朱红色裸区，喙和脚黑色，栖息于芦苇沼泽、湿地，是湿地生态系统的旗舰物种，有 “仙鹤” 之称。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">3000</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3+</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="siberian crane-info">
+                        <div class="animal-image">
+                            <img src="./image/白鹤.jpg" alt="白鹤" class="animal-detail_img">
+                        </div>
+                        <h4>白鹤</h4>
+                        <p>大型涉禽，通体白色，初级飞羽黑色，头顶和前额裸区红色，栖息于开阔平原、沼泽、湖泊，是迁徙距离极远的珍稀鸟类。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">100</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3+</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="gull-info">
+                        <div class="animal-image">
+                            <img src="./image/黑嘴端凤头燕鸥.jpg" alt="黑嘴端凤头燕鸥" class="animal-detail_img">
+                        </div>
+                        <h4>黑嘴端凤头燕鸥</h4>
+                        <p>小型燕鸥，喙黑色尖端黄色，头顶有黑色羽冠，繁殖期栖息于海岛岩礁，常与中华凤头燕鸥混群，曾被认为灭绝。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">＜100</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">2+</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="goose-info">
+                        <div class="animal-image">
+                            <img src="./image/鸿雁.jpg" alt="鸿雁" class="animal-detail_img">
+                        </div>
+                        <h4>鸿雁</h4>
+                        <p>大型雁类，通体灰褐色，头顶至后颈暗棕褐色，嘴黑色，栖息于开阔平原、湖泊、沼泽，是典型的迁徙性鸟类，为中国传统候鸟。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">50w-90w</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3+</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="eagle-info">
+                        <div class="animal-image">
+                            <img src="./image/乌雕.jpg" alt="乌雕" class="animal-detail_img">
+                        </div>
+                        <h4>乌雕</h4>
+                        <p>中型猛禽，体羽暗褐色，尾羽短而圆，栖息于山地森林、草原，以小型哺乳动物、鸟类为食，繁殖期依赖高大树木筑巢。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">数百只</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3+</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="hooded crane-info">
+                        <div class="animal-image">
+                            <img src="./image/白头鹤.jpg" alt="白头鹤" class="animal-detail_img">
+                        </div>
+                        <h4>白头鹤</h4>
+                        <p>中型涉禽，通体灰色，头部白色，头顶前部裸区红色，栖息于沼泽、湿地、湖泊，是迁徙性鸟类，对湿地环境变化敏感。</p>          
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">1w</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">易危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3+</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="pheasant-info">
+                        <div class="animal-image">
+                            <img src="./image/黑颈长尾雉.jpg" alt="黑颈长尾雉" class="animal-detail_img">
+                        </div>
+                        <h4>黑颈长尾雉</h4>
+                        <p>中型雉类，雄鸟羽色艳丽，颈部黑色，尾羽长且有黑白相间横斑，雌鸟羽色暗淡，栖息于山地常绿阔叶林，是中国特有雉类。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">1000</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3+</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="lizard-info">
+                        <div class="animal-image">
+                            <img src="./image/鳄蜥.jpg" alt="鳄蜥" class="animal-detail_img">
+                        </div>
+                        <h4>鳄蜥</h4>
+                        <p>长着蜥蜴的头部，颈部以下与鳄鱼相似，是第四纪冰川后期残留的原始爬行动物，有爬行界 “大熊猫” 之称，主要分布于广西、广东部分山区及越南东北部。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">500+</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3+</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="animal-detail active" id="turtle-info">
+                        <div class="animal-image">
+                            <img src="./image/鼋.jpg" alt="鼋" class="animal-detail_img">
+                        </div>
+                        <h4>鼋</h4>
+                        <p>是大型淡水鳖类，体型粗壮，背甲呈暗绿色，主要栖息于江河、湖泊等水域，对水质和栖息环境要求高。</p>
+                        
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">灭绝</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">12</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="softshell-info">
+                        <div class="animal-image">
+                            <img src="./image/斑鳖.jpg" alt="斑鳖" class="animal-detail_img">
+                        </div>
+                        <h4>斑鳖</h4>
+                        <p>世界最大的淡水鳖，背甲可达 1.5 米，曾广泛分布于长江流域和云南红河流域，是古老的珍稀鳖类。</p>
+                        
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">2</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">无专属</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="alligator-info">
+                        <div class="animal-image">
+                            <img src="./image/扬子鳄.jpg" alt="扬子鳄" class="animal-detail_img">
+                        </div>
+                        <h4>扬子鳄</h4>
+                        <p>中国特有的小型鳄类，吻短钝，属古老的爬行动物，对研究古代爬行动物演化有重要价值，主要分布于安徽、浙江等地的淡水水域。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">1400</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="hawksbill-info">
+                        <div class="animal-image">
+                            <img src="./image/玳瑁.jpg" alt="玳瑁" class="animal-detail_img">
+                        </div>
+                        <h4>玳瑁</h4>
+                        <p>背甲呈心形，有色彩斑斓的斑纹，角质板可制作工艺品，导致过度捕捞，主要栖息于热带和亚热带海域的珊瑚礁区。</p>
+                        
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">罕见</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">4</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="green-info">
+                        <div class="animal-image">
+                            <img src="./image/绿海龟.jpg" alt="绿海龟" class="animal-detail_img">
+                        </div>
+                        <h4>绿海龟</h4>
+                        <p>因脂肪呈绿色得名，是中型海龟，常栖息于浅海海草床，以海草为主要食物，在中国南海、东海有分布。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">极其稀少</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">2</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="brown tortoise-info">
+                        <div class="animal-image">
+                            <img src="./image/缅甸陆龟.jpg" alt="缅甸陆龟" class="animal-detail_img">
+                        </div>
+                        <h4>缅甸陆龟</h4>
+                        <p>陆栖龟类，背甲呈淡黄色并带有黑色斑纹，在中国分布于云南、广西等地，适应温暖湿润的林地环境。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">灭绝</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="four-eyed turtle-info">
+                        <div class="animal-image">
+                            <img src="./image/四眼斑水龟.jpg" alt="四眼斑水龟" class="animal-detail_img">
+                        </div>
+                        <h4>四眼斑水龟</h4>
+                        <p>眼后有两对眼状斑纹，外形独特，主要栖息于山区清澈的溪流、小河中，分布于中国南方多个省份。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">极其稀少</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">2</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="gecko-info">
+                        <div class="animal-image">
+                            <img src="./image/英德睑虎.jpg" alt="英德睑虎" class="animal-detail_img">
+                        </div>
+                        <h4>英德睑虎</h4>
+                        <p>睑虎科物种，体型较小，体表有独特斑纹，主要栖息于石灰岩山区的岩石缝隙中，对栖息环境的岩石结构依赖度高。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">极其稀少</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1+</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="leopard gecko-info">
+                        <div class="animal-image">
+                            <img src="./image/霸王岭睑虎.jpg" alt="霸王岭睑虎" class="animal-detail_img">
+                        </div>
+                        <h4>霸王岭睑虎</h4>
+                        <p>中国特有睑虎物种，分布于海南霸王岭区域，体表斑纹与周边岩石环境相融，具有伪装优势。</p>
+                        
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">极其稀少</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1+</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="softshell turtle-info">
+                        <div class="animal-image">
+                            <img src="./image/山瑞鳖.jpg" alt="山瑞鳖" class="animal-detail_img">
+                        </div>
+                        <h4>山瑞鳖</h4>
+                        <p>体型较普通鳖大，颈部有肉质疣突，栖息于山地河流、池塘等水域，分布于中国南方多地。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">极其稀少</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">2+</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="snake-info">
+                        <div class="animal-image">
+                            <img src="./image/四川温泉蛇.jpg" alt="四川温泉蛇" class="animal-detail_img">
+                        </div>
+                        <h4>四川温泉蛇</h4>
+                        <p>中国特有蛇类，仅栖息于四川部分高海拔温泉周边，适应低温环境，对温泉生态系统依赖度高。</p>
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">＜2500</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">濒危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">2+</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="animal-detail active" id="skink-info">
+                        <div class="animal-image">
+                            <img src="./image/桓仁滑蜥.jpg" alt="桓仁滑蜥" class="animal-detail_img">
+                        </div>
+                        <h4>桓仁滑蜥</h4>
+                        <p>石龙子科滑蜥属物种，体型细长，体表光滑，主要栖息于辽宁桓仁及周边区域的山地草丛、灌丛中。</p>
+                        
+                        <div class="animal-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">极度稀少</div>
+                                <div class="stat-label">野外数量</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">极危</div>
+                                <div class="stat-label">保护级别</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">1+</div>
+                                <div class="stat-label">保护区</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/ol@7.3.0/dist/ol.js"></script>
+    <script src="./map2D_script.js"></script>
+</body>
+</html>  

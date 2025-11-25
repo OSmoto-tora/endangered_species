@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国濒危动物|首页</title>
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 200vh;
+            overflow-x: hidden;
+        }
+        /* 滚动背景设置 */
+        .background {
+            background-image: url("./image/1.jpg"); /* 设置背景图片 */
+            background-size: cover; /* 背景图片覆盖整个容器 */
+            background-position: 50% 50%; /* 背景图片居中显示 */
+            height: 60vh; /* 容器高度为视口高度的60% */
+            font: 800 20rem ''; /* 设置字体样式，粗体，大小20rem */
+            padding-top: 105px; /* 顶部内边距105px */
+            box-sizing: border-box; /* 盒模型设置为border-box，内边距和边框计入宽高 */
+            -webkit-background-clip: text; /* 背景裁剪为文本形状（webkit内核浏览器） */
+            -webkit-text-fill-color: transparent; /* 文本颜色透明，显示背景图片 */
+            position: relative; /* 相对定位，作为子元素绝对定位的参考 */
+            text-align: center; /* 文本居中对齐 */
+            overflow: hidden; /* 隐藏溢出内容 */
+        }
+
+        .background::before {
+            content: ''; /* 伪元素内容为空 */
+            background-size: cover; /* 背景图片覆盖伪元素 */
+            background-image: inherit; /* 继承父元素的背景图片 */
+            background-position: 50% 50%; /* 背景图片居中 */
+            position: absolute; /* 绝对定位 */
+            top: 0; /* 顶部与父元素对齐 */
+            left: 0; /* 左侧与父元素对齐 */
+            bottom: 0; /* 底部与父元素对齐 */
+            right: 0; /* 右侧与父元素对齐 */
+            z-index: -99; /* 层级设置为-99，位于内容下方 */
+        }
+        /* 现状介绍容器 */
+        .present-situation {
+            max-width: 1200px; /* 最大宽度1200px */
+            margin: 10px auto 80px; /* 外边距：上下10px和80px，左右自动居中 */
+            padding: 40px 30px; /* 内边距：上下40px，左右30px */
+            background-color: rgba(255, 255, 255, 0.9); /* 背景色为白色，透明度0.9 */
+            border-radius: 12px; /* 边框圆角12px */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* 盒子阴影效果 */
+            position: relative; /* 相对定位 */
+            z-index: 10; /* 层级10，确保在背景之上 */
+            backdrop-filter: blur(8px); /* 背景模糊效果 */
+        }
+
+        .present-situation h2 {
+            color: #16423c; /* 标题颜色 */
+            font-size: 28px; /* 字体大小28px */
+            font-weight: 700; /* 字体粗度700 */
+            margin: 0 0 20px 0; /* 外边距：底部20px，其他0 */
+            padding: 0; /* 内边距0 */
+            text-align: center; /* 文本居中 */
+        }
+
+        .present-situation p {
+            color: #333; /* 文本颜色 */
+            font-size: 16px; /* 字体大小16px */
+            line-height: 1.8; /* 行高1.8倍 */
+            margin: 0 0 30px 0; /* 外边距：底部30px，其他0 */
+            text-align: justify; /* 文本两端对齐 */
+        }
+
+        .present-situation .grid {
+            grid-template-columns: 1fr; /* 网格布局列数1列 */
+        }
+
+        .present-situation .text-gray-700 {
+            font-size: 14px; /* 文本大小14px */
+        }
+
+        /* 数据卡片 */
+        .data-container {
+            display: flex; /* 使用flex布局 */
+            gap: 20px; /* 子元素间距20px */
+            justify-content: space-between; /* 子元素两端对齐，中间间距相等 */
+            flex-wrap: wrap; /* 子元素超出时换行 */
+        }
+
+        .data-card {
+            flex: 1; /* 子元素弹性伸缩 */
+            min-width: 120px; /* 最小宽度120px */
+            padding: 20px 15px; /* 内边距：上下20px，左右15px */
+            border: 1px solid #e5e7eb; /* 边框样式 */
+            border-radius: 8px; /* 边框圆角8px */
+            text-align: center; /* 文本居中 */
+            background: rgba(255, 255, 255, 0.7); /* 背景色白色，透明度0.7 */
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* 过渡动画：变换和阴影，时长0.3s，缓动效果 */
+        }
+
+        .data-card:hover {
+            transform: translateY(-5px); /* 鼠标悬停时向上移动5px */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* 鼠标悬停时阴影效果增强 */
+        }
+
+        .data-number {
+            color: #16423c; /* 数字颜色 */
+            font-size: 32px; /* 字体大小32px */
+            font-weight: 700; /* 字体粗度700 */
+            margin: 0 0 8px 0; /* 外边距：底部8px，其他0 */
+        }
+
+        .data-label {
+            color: #666; /* 标签颜色 */
+            font-size: 14px; /* 字体大小14px */
+            margin: 0; /* 外边距0 */
+            line-height: 1.4; /* 行高1.4倍 */
+        }
+        
+
+        /* 时间轴容器 */
+        .shell {
+            width: 100%; /* 宽度100% */
+            position: relative; /* 相对定位 */
+            padding: 80px 0; /* 内边距：上下80px，左右0 */
+            background-attachment: fixed; /* 背景图片固定 */
+            background-size: cover; /* 背景图片覆盖容器 */
+        }
+
+        .shell:before {
+            position: absolute; /* 绝对定位 */
+            left: 0; /* 左侧对齐 */
+            top: 0; /* 顶部对齐 */
+            width: 100%; /* 宽度100% */
+            height: 100%; /* 高度100% */
+            background-image: url("image/6.jpg"), linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)); /* 背景图片和渐变叠加 */
+            background-size: cover;/* 背景图覆盖整个背景区域 */
+            background-position: center;/* 背景图居中显示 */
+            background-blend-mode: overlay; /* 背景图与渐变的混合模式为叠加 */
+            content: ""; /* 伪元素内容为空 */
+            /* z-index: -99; */ /* 层级注释，可根据需要设置 */
+        }
+        /* 时间轴样式 */
+        .timeline {
+            display: flex; /* 使用flex布局 */
+            margin: 0 auto; /* 外边距：上下0，左右自动居中 */
+            flex-direction: column; /* 主轴方向为垂直方向 */
+            max-width: 1200px; /* 最大宽度1200px */
+            position: relative; /* 相对定位 */
+            padding: 40px 0; /* 内边距：上下40px，左右0 */
+        }
+
+        .timeline:before {
+            position: absolute; /* 绝对定位 */
+            left: 50%; /* 左侧距离50% */
+            top: 0; /* 顶部对齐 */
+            bottom: 0; /* 底部对齐 */
+            width: 4px; /* 宽度4px */
+            background: #16423c; /* 背景色 */
+            content: ""; /* 内容为空 */
+            transform: translateX(-50%); /* 水平向左移动50%自身宽度，实现居中 */
+            z-index: 1; /* 层级1 */
+        }
+        .content-title {
+            font-weight: normal; /* 字体常规粗细 */
+            font-size: 50px; /* 字体大小50px */
+            margin: 0 0 15px 0; /* 外边距：底部15px，其他0 */
+            color: #0b4a4e; /* 颜色 */
+        }
+
+        .content-desc {
+            margin: 0; /* 外边距0 */
+            font-size: 20px; /* 字体大小20px */
+            color: rgba(10, 67, 83, 0.7); /* 颜色，带透明度 */
+            line-height: 25px; /* 行高25px */
+        }
+
+        .item {
+            padding: 30px 0; /* 内边距：上下30px，左右0 */
+            width: calc(50% - 60px); /* 宽度为50%减去60px */
+            display: flex; /* 使用flex布局 */
+            position: relative; /* 相对定位 */
+            opacity: 1; /* 不透明度1 */
+            filter: none; /* 无滤镜 */
+            transform: none; /* 无变换 */
+        }
+        /* 圆形标记 */
+        .item:after {
+            content: ''; /* 内容为空 */
+            position: absolute; /* 绝对定位 */
+            top: 50%; /* 顶部距离50% */
+            width: 20px; /* 宽度20px */
+            height: 20px; /* 高度20px */
+            border-radius: 50%; /* 圆形 */
+            background: #fff; /* 背景色白色 */
+            border: 4px solid #16423c; /* 边框样式 */
+            z-index: 2; /* 层级2 */
+        }
+        /* 左侧项目 */
+        .item:nth-child(odd) {
+            justify-content: flex-end; /* 内容靠右对齐 */
+            padding-right: 60px; /* 右侧内边距60px */
+        }
+
+        .item:nth-child(odd):after {
+            right: -14px; /* 右侧距离-14px */
+            transform: translateY(-50%); /* 垂直向上移动50%自身高度 */
+        }
+
+        /* 右侧项目 */
+        .item:nth-child(even) {
+            align-self: flex-end; /* 自身在交叉轴上靠右对齐 */
+            padding-left: 65px; /* 左侧内边距60px */
+        }
+
+        .item:nth-child(even):after {
+            left: -20px; /* 左侧距离-14px */
+            transform: translateY(-50%); /* 垂直向上移动50%自身高度 */
+        }
+
+        /* 物种名称标签 */
+        .species-name {
+            position: absolute; /* 绝对定位 */
+            color: #084f34; /* 颜色 */
+            font-size: 30px; /* 字体大小30px */
+            font-weight: 600; /* 字体粗度600 */
+            white-space: nowrap; /* 不换行 */
+        }
+
+        .item:nth-child(odd) .species-name {
+            right: calc(100% + 20px); /* 右侧距离为自身宽度100%加20px */
+            top: 50%; /* 顶部距离50% */
+            transform: translateY(-50%); /* 垂直向上移动50%自身高度 */
+        }
+
+        .item:nth-child(even) .species-name {
+            left: calc(100% + 5px); /* 左侧距离为自身宽度100%加5px */
+            top: 50%; /* 顶部距离50% */
+            transform: translateY(-50%); /* 垂直向上移动50%自身高度 */
+        }
+
+        /* 统一图片大小 */
+        .img {
+            width: 100%; /* 宽度100% */
+            max-width: 400px; /* 最大宽度400px */
+            height: 250px; /* 高度250px */
+            object-fit: cover; /* 图片裁剪适应容器 */
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.4); /* 图片阴影 */
+            margin-bottom: 15px; /* 底部外边距15px */
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.5); /* 颜色，带透明度 */
+            font-size: 16px; /* 字体大小16px */
+            letter-spacing: 5px; /* 字间距5px */
+            margin: 10px 0 0 0; /* 外边距：顶部10px，其他0 */
+            font-weight: normal; /* 字体常规粗细 */
+        }
+
+        .footer {
+            padding: 95px 0; /* 内边距：上下95px，左右0 */
+            text-align: center; /* 文本居中 */
+        }
+
+        .footer a {
+            color: #999; /* 链接颜色 */
+            display: inline-block; /*  inline-block显示 */
+        }
+
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 10px 0; /* 内边距：上下10px，左右0 */
+            }
+
+            .logo {
+                width: 40px; /* 宽度40px */
+                height: 40px; /* 高度40px */
+                left: 10px; /* 左侧距离10px */
+            }
+
+            .nav a {
+                font-size: 12px; /* 字体大小12px */
+                padding: 6px 12px; /* 内边距：上下6px，左右12px */
+            }
+
+            .background span {
+                font-size: 4rem; /* 字体大小4rem */
+            }
+
+            .present-situation {
+                padding: 30px 20px; /* 内边距：上下30px，左右20px */
+                margin: 30px 20px; /* 外边距：上下30px，左右20px */
+            }
+
+            .present-situation h2 {
+                font-size: 24px; /* 字体大小24px */
+            }
+
+            .data-container {
+                gap: 15px; /* 子元素间距15px */
+            }
+
+            .data-card {
+                min-width: calc(50% - 15px); /* 最小宽度为50%减去15px */
+            }
+        }
+
+        @media only screen and (max-width: 767px) {
+            .timeline:before {
+                left: 30px; /* 左侧距离30px */
+            }
+
+            .item {
+                width: 100%; /* 宽度100% */
+                padding: 0 30px 50px 80px !important; /* 内边距，重要级 */
+                align-self: baseline !important; /* 自身在交叉轴上靠上对齐，重要级 */
+            }
+
+            .item:after {
+                left: 23px !important; /* 左侧距离23px，重要级 */
+                right: auto !important; /* 右侧自动，重要级 */
+            }
+
+            .species-name {
+                left: 80px !important; /* 左侧距离80px，重要级 */
+                right: auto !important; /* 右侧自动，重要级 */
+                top: -20px !important; /* 顶部距离-20px，重要级 */
+            }
+
+            .item:last-child {
+                padding-bottom: 0 !important; /* 底部内边距0，重要级 */
+            }
+
+            .img {
+                max-width: 100%; /* 最大宽度100% */
+                height: 200px; /* 高度200px */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 网页主体内容区域 -->
+    <div class="header"><!-- 页头区域容器 --> 
+        <div class="logo-container"><!-- Logo容器 -->            
+            <div class="logo"><!-- Logo图片容器 -->             
+                <img src="./image/4.png" alt="网站logo"><!-- 引入网站Logo图片，alt为图片替代文本 -->               
+            </div>
+            <div class="logo-title">中国濒危动物多维分析系统</div><!-- 网站标题文本 -->            
+        </div>
+        <!-- 导航菜单列表 -->
+        <ul class="nav">           
+            <li><a href="index_2.html">首页</a></li><!-- 首页导航链接 -->
+            <li><a href="map2D_3.html">物种分布</a></li><!-- 物种分布页面导航链接 -->
+            <li><a href="map3D_4.html">栖息地可视化</a></li><!-- 栖息地可视化页面导航链接 -->
+        </ul>
+    </div>
+    <!-- 背景标题区域，包含"濒危动物"文本 -->
+    <div class="background"><span>濒危动物</span></div>
+    <!-- 现状介绍区域容器 -->
+    <div class="present-situation">
+        <h2>中国濒危动物现状</h2><!-- 现状介绍标题 -->
+        <!-- 现状介绍文本内容 -->
+        <p>中国是世界上生物多样性最丰富的国家之一，但由于栖息地破坏、气候变化和非法捕猎等因素，许多特有物种正面临灭绝风险。
+            以生态环境部与中科院发布的《中国生物多样性红色名录——脊椎动物卷（2020）》为标准。
+            中国脊椎动物中受威胁物种共1050种，占评估脊椎动物总数的22.02%。
+        </p>
+        <!-- 数据卡片容器 -->
+        <div class="data-container">
+            <!-- 第一个数据卡片 -->
+            <div class="data-card">
+                <div class="data-number">1050</div><!-- 数据数值 -->
+                <div class="data-label">濒危脊椎动物</div><!-- 数据标签 -->
+            </div>
+            <!-- 第二个数据卡片 -->
+            <div class="data-card">
+                <div class="data-number">178</div><!-- 数据数值 -->
+                <div class="data-label">哺乳动物</div><!-- 数据标签 -->
+            </div>
+            <!-- 第三个数据卡片 -->
+            <div class="data-card">                
+                <div class="data-number">140+</div><!-- 数据数值 -->
+                <div class="data-label">鸟类</div><!-- 数据标签 -->
+            </div>
+            <!-- 第四个数据卡片 -->
+            <div class="data-card">              
+                <div class="data-number">90+</div><!-- 数据数值 -->
+                <div class="data-label">爬行类</div><!-- 数据标签 -->
+            </div>
+            <!-- 第五个数据卡片 -->
+            <div class="data-card">              
+                <div class="data-number">176</div><!-- 数据数值 -->
+                <div class="data-label">两栖类</div><!-- 数据标签 -->
+            </div>
+            <!-- 第六个数据卡片 -->
+            <div class="data-card">               
+                <div class="data-number">500+</div><!-- 数据数值 -->
+                <div class="data-label">内陆鱼类</div><!-- 数据标签 -->
+            </div>
+        </div>
+    </div>
+    <!-- 时间轴外壳容器，用于设置背景等样式 -->
+    <div class="shell" id="shell">       
+    <div class="timeline"><!-- 时间轴容器 -->
+        <div class="item" data-text="大熊猫"><!-- 时间轴项目，数据属性存储物种名称 -->
+            <span class="species-name">大熊猫</span><!-- 物种名称标签 -->
+            <div class="content"><!-- 项目内容容器 -->
+                <img class="img" src="./image/大熊猫.jpg" /><!-- 物种图片 -->
+                <h2 class="content-title">1965年</h2><!-- 时间标题 -->
+                <p class="content-desc">
+                首次被列入 IUCN 红色名录，当时描述为 “非常罕见，但有证据证明其种群稳定或增长”：1986-1988年两次评估定为稀有物种，2016年降级为易危（VU）。
+                中国特有熊科物种，栖息于四川、陕西、甘肃的高山竹林，以竹子为主要食物，是全球生物多样性保护的旗舰物种。</p><!-- 物种描述文本 -->
+            </div>
+        </div>
+        <!-- 时间轴项目，数据属性存储物种名称 -->
+        <div class="item" data-text="雪豹">           
+            <span class="species-name">雪豹</span><!-- 物种名称标签 -->
+            <div class="content"><!-- 项目内容容器 -->
+                <img class="img" src="./image/雪豹.jpg" /><!-- 物种图片 -->
+                <h2 class="content-title">1986年</h2><!-- 时间标题 -->
+                <p class="content-desc">
+                首次列入IUCN红色名录时被评为濒危（EN），2017年因种群数量评估修正，降级为易危（VU）。
+                栖息于海拔2500-5000米的高山与亚高山区域，分布在我国青藏高原及周边山地，是高山生态系统的顶级捕食者，对维持生态平衡意义重大。
+                </p><!-- 物种描述文本 -->
+            </div>
+        </div>
+        <!-- 时间轴项目，数据属性存储物种名称 -->
+        <div class="item" data-text="斑鳖">            
+            <span class="species-name">斑鳖</span><!-- 物种名称标签 -->
+            <div class="content"><!-- 项目内容容器 -->
+                <img class="img" src="./image/斑鳖.jpg" /><!-- 物种图片 -->
+                <h2 class="content-title">2000</h2><!-- 时间标题 -->
+                <p class="content-desc">
+                被列入IUCN红色名录，评级为极危（CR）。
+                古老的龟类物种，寿命超百年，曾栖息于我国长江流域及太湖等水域，是全球现存最濒危的龟类之一。
+                </p><!-- 物种描述文本 -->
+            </div>
+        </div>
+        <!-- 时间轴项目，数据属性存储物种名称 -->
+        <div class="item" data-text="华南虎">          
+            <span class="species-name">华南虎</span><!-- 物种名称标签 -->
+            <div class="content"><!-- 项目内容容器 -->
+                <img class="img" src="./image/华南虎.jpg" /><!-- 物种图片 -->
+                <h2 class="content-title">2008</h2><!-- 时间标题 -->
+                <p class="content-desc">
+                被列入IUCN红色名录，评级为极危（CR）。
+                中国特有的虎亚种，曾广泛分布于南方山林，是体型较小的虎亚种之一。
+                </p><!-- 物种描述文本 -->
+            </div>
+        </div>
+        <!-- 时间轴项目，数据属性存储物种名称 -->
+        <div class="item" data-text="藏羚羊">          
+            <span class="species-name">藏羚羊</span><!-- 物种名称标签 -->
+            <div class="content"><!-- 项目内容容器 -->
+                <img class="img" src="./image/藏羚羊.jpg" /><!-- 物种图片 -->
+                <h2 class="content-title">2008</h2><!-- 时间标题 -->
+                <p class="content-desc">
+                列入IUCN红色名录时评级为濒危（EN），2016 年降级为近危（NT）。
+                世居青藏高原的反刍动物，栖息于海拔3250-5500米区域，其羊绒曾遭非法盗猎者觊觎。
+                </p><!-- 物种描述文本 -->
+            </div>
+        </div>
+        <!-- 时间轴项目，数据属性存储物种名称 -->
+        <div class="item" data-text="中华鲟">           
+            <span class="species-name">中华鲟</span><!-- 物种名称标签 -->
+            <div class="content"><!-- 项目内容容器 -->
+                <img class="img" src="./image/中华鲟.jpg" /><!-- 物种图片 -->
+                <h2 class="content-title">2009</h2><!-- 时间标题 -->
+                <p class="content-desc">
+                被列入IUCN红色名录，评级为极危（CR）。
+                起源于白垩纪的古老鱼类，有 “水中活化石” 之称，是典型的溯河洄游性鱼类，对长江生态环境极具指示意义。
+                </p><!-- 物种描述文本 -->
+            </div>
+        </div>
+        <!-- 时间轴项目，数据属性存储物种名称 -->
+        <div class="item" data-text="绿孔雀">          
+            <span class="species-name">绿孔雀</span><!-- 物种名称标签 -->
+            <div class="content"><!-- 项目内容容器 -->
+                <img class="img" src="./image/绿孔雀.jpg" /><!-- 物种图片 -->
+                <h2 class="content-title">2016</h2><!-- 时间标题 -->
+                <p class="content-desc">
+                由易危（VU）升级为濒危（EN）并列入名录。
+                中国唯一的本土原生孔雀品种，仅分布于云南西部、中部和南部的河谷地带，栖息于热带、亚热带常绿阔叶林及疏林草地。
+                </p><!-- 物种描述文本 -->
+            </div>
+        </div>
+        <!-- 时间轴项目，数据属性存储物种名称 -->
+        <div class="item" data-text="朱鹮">           
+            <span class="species-name">朱鹮</span><!-- 物种名称标签 -->
+            <div class="content"><!-- 项目内容容器 -->
+                <img class="img" src="./image/朱鹮.jpg" /><!-- 物种图片 -->
+                <h2 class="content-title">2018</h2><!-- 时间标题 -->
+                <p class="content-desc">
+                被列入IUCN红色名录，评级为濒危（EN）。
+                有着 “东方红宝石” 之称，体羽洁白，翅尖和脸部呈红色，曾广泛分布于东亚地区，对栖息环境的水质和植被要求极高。
+                </p><!-- 物种描述文本 -->
+            </div>
+        </div>
+        <!-- 时间轴项目，数据属性存储物种名称 -->
+        <div class="item" data-text="中华穿山甲">          
+            <span class="species-name">中华穿山甲</span><!-- 物种名称标签 -->
+            <div class="content"><!-- 项目内容容器 -->
+                <img class="img" src="./image/中华穿山甲.jpg" /><!-- 物种图片 -->
+                <h2 class="content-title">2019</h2><!-- 时间标题 -->
+                <p class="content-desc">
+                被列入IUCN红色名录，评级为极危（CR），此前2014年起该物种已被列为极危等级。
+                </p><!-- 物种描述文本 -->
+            </div>
+        </div>
+        <!-- 时间轴项目，数据属性存储物种名称 -->
+        <div class="item" data-text="扁头哈那鲨">           
+            <span class="species-name">扁头哈那鲨</span><!-- 物种名称标签 -->
+            <div class="content"><!-- 项目内容容器 -->
+                <img class="img" src="./image/扁头哈那鲨.jpg" /><!-- 物种图片 -->
+                <h2 class="content-title">2020</h2><!-- 时间标题 -->
+                <p class="content-desc">
+                被列入IUCN红色名录，评级为易危（VU），评估显示种群数量呈减少趋势。
+                古老的软骨鱼类，身体呈长梭形，栖息于温带和亚热带近海海域，偶尔进入淡水区域，是鲨鱼中较为原始的类群，对海洋生态系统的稳定性有一定指示作用。在我国主要分布于黄海、东海等海域。
+                </p><!-- 物种描述文本 -->
+            </div>
+        </div>
+
+        <div class="item" data-text="黔金丝猴"><!-- 时间轴项目，数据属性存储物种名称 -->
+            <span class="species-name">黔金丝猴</span><!-- 物种名称标签 -->
+            <div class="content"><!-- 项目内容容器 -->
+                <img class="img" src="./image/黔金丝猴.jpg" /><!-- 物种图片 -->
+                <h2 class="content-title">2022</h2><!-- 时间标题 -->
+                <p class="content-desc">
+                IUCN红色名录维持其极危（CR）评级，此前该物种长期处于极危状态，2022年评估再次确认其濒危困境。
+                中国特有灵长类动物，被誉为 “地球独生子”，仅分布于贵州梵净山国家级自然保护区内，毛色以灰褐为主，头顶有金黄色毛冠，是金丝猴中种群数量最少、分布范围最窄的物种。
+                </p><!-- 物种描述文本 -->
+            </div>
+        </div>
+
+        <div class="item" data-text="弄岗穗鹛"><!-- 时间轴项目，数据属性存储物种名称 -->
+            <span class="species-name">弄岗穗鹛</span><!-- 物种名称标签 -->
+            <div class="content"><!-- 项目内容容器 -->
+                <img class="img" src="./image/弄岗穗鹛.jpg" /><!-- 物种图片 -->
+                <h2 class="content-title">2023</h2><!-- 时间标题 -->
+                <p class="content-desc">
+                被列入IUCN红色名录，评级为易危（VU），种群数量持续减少。
+                中国特有鸟类，仅分布于广西弄岗国家级自然保护区及周边区域，体型小巧，羽毛呈棕褐色，叫声独特，栖息于喀斯特地貌的常绿阔叶林中，以昆虫等小型无脊椎动物为食。
+                </p><!-- 物种描述文本 -->
+            </div>
+        </div>
+
+        <div class="item" data-text="黑缘刺鲨"><!-- 时间轴项目，数据属性存储物种名称 -->
+            <span class="species-name">黑缘刺鲨</span><!-- 物种名称标签 -->
+            <div class="content"><!-- 项目内容容器 -->
+                <img class="img" src="./image/黑缘刺鲨.jpg" /><!-- 物种图片 -->
+                <h2 class="content-title">2024</h2><!-- 时间标题 -->
+                <p class="content-desc">
+                被列入IUCN红色名录，评级为极危（CR），种群数量呈减少趋势。
+                深海软骨鱼类，在我国主要分布于南海深海区域，身体呈流线型，体表光滑，以小型鱼类和无脊椎动物为食，由于生活在深海，此前研究和监测较为匮乏。
+                </p><!-- 物种描述文本 -->
+            </div>
+        </div>
+    </div>
+    </div>
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+    <script src="./index_script.js"></script>
+</body>
+</html>

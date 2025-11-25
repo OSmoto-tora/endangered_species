@@ -1,0 +1,114 @@
+/* 通配符选择器，清除所有元素的默认内边距和外边距 */
+* {
+  padding: 0;
+  margin: 0;
+}
+
+/* 导航栏外层容器：控制定位和整体居中 */
+.header {
+  position: fixed; /* 固定定位，使导航栏固定在页面顶部 */
+  top: 0; /* 距离页面顶部边缘的距离为0 */
+  left: 0; /* 距离页面左边缘的距离为0 */
+  width: 100%; /* 宽度占满整个页面 */
+  z-index: 1001; /* 设置层级，确保导航栏在其他元素上方 */
+  padding: 15px 0px; /* 上下内边距为15px，左右为0 */
+  display: flex; /* 使用flex布局 */
+  justify-content: center; /* 水平方向居中对齐子元素 */
+  align-items: center; /* 垂直方向居中对齐子元素 */
+  background-color: rgb(163, 201, 171); /* 背景色为淡绿色 */
+  height: auto; /* 高度自适应内容 */
+}          
+
+/* Logo容器：控制logo大小和位置 */
+.logo-container {
+  position: absolute; /* 绝对定位，相对于最近的已定位祖先元素（这里是.header） */
+  left: 50px; /* 距离左侧50px */
+  top: 50%; /* 距离顶部50% */
+  transform: translateY(-50%); /* 垂直方向向上移动自身50%高度，实现垂直居中 */
+  display: flex; /* 使用flex布局 */
+  align-items: center; /* 垂直方向居中对齐子元素 */
+  gap: 20px; /* 子元素之间的间距为20px */
+}
+
+/* Logo图片容器样式 */
+.logo {
+  width: 90px; /* 宽度90px */
+  height: 90px; /* 高度90px */
+}
+
+/* Logo标题文字样式 */
+.logo-title {
+  font-size: 20px; /* 字体大小20px */
+  font-weight: bold; /* 字体加粗 */
+  color: #16423c; /* 文字颜色为深绿色 */
+  white-space: nowrap; /* 文字不换行 */
+}
+
+/* Logo内图片样式 */
+.logo img {
+  width: 100%; /* 宽度占满父容器 */
+  height: 100%; /* 高度占满父容器 */
+  object-fit: contain; /* 保持图片原有比例，完整显示在容器内 */
+}
+
+/* 导航列表容器 */
+.nav {
+  list-style: none; /* 去除列表默认样式（项目符号） */
+  display: flex; /* 使用flex布局 */
+  gap: 10px; /* 列表项之间的间距为10px */
+  margin: 0; /* 去除默认外边距 */
+  padding: 0; /* 去除默认内边距 */
+  justify-content: center; /* 水平方向居中对齐列表项 */
+}        
+
+/* 导航列表项样式 */
+.nav li {
+  display: flex; /* 使用flex布局 */
+  align-items: center; /* 垂直方向居中对齐内容 */
+}
+
+/* 导航链接样式 */
+.nav a {
+  text-decoration: none; /* 去除链接默认下划线 */
+  color: #333; /* 文字颜色为深灰色 */
+  font-size: 16px; /* 字体大小16px */
+  font-weight: 500; /* 字体中等加粗 */
+  padding: 10px 20px; /* 内边距：上下10px，左右20px */
+  border-radius: 25px; /* 边框圆角25px，使按钮呈椭圆形 */
+  background-color: rgba(255, 255, 255, 0.3); /* 背景色为半透明白色 */
+  backdrop-filter: blur(5px); /* 背景模糊效果，值为5px */
+  transition: all 0.3s ease; /* 所有属性变化时的过渡效果，时长0.3s，缓动函数为ease */
+}
+
+/* 导航链接 hover（鼠标悬停）和 active（激活）状态样式 */
+.nav a:hover,
+.nav a.active {
+  background-color: #16423c; /* 背景色变为深绿色 */
+  color: white; /* 文字颜色变为白色 */
+}
+
+/* 媒体查询：当屏幕宽度小于等于768px时应用以下样式（响应式适配） */
+@media (max-width: 768px) {
+  .header {
+    padding: 10px 0; /* 调整导航栏内边距为上下10px */
+  }
+              
+  .logo-container {
+    left: 10px; /* 调整logo容器左侧距离为10px */
+    gap: 10px; /* 子元素间距调整为10px */
+  }
+  
+  .logo {
+    width: 40px; /* 缩小logo尺寸为40px×40px */
+    height: 40px;
+  }
+  
+  .logo-title {
+    font-size: 14px; /* 缩小标题文字大小为14px */
+  }
+              
+  .nav a {
+    font-size: 12px; /* 缩小导航链接文字大小为12px */
+    padding: 6px 12px; /* 调整内边距为上下6px，左右12px */
+  }
+}
